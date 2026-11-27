@@ -133,6 +133,7 @@ Netflix 'de izlediğimiz filmler ve dizileri listeleyen sıralayan bir uygulama
 124. `android/settings.gradle.kts` içinde düzeltme yapıldı. - 07.11.2026
 125. `watchlist.controller.dart` güncellendi. - 18.11.2026
 126. `gradle-wrapper.properties` içinde `distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.1-bin.zip` değişikliği yapıldı. - 18.11.2026
+127. `setting.gradle.kts` dosyası değiştirildi. - 27.11.2026
 
 
 
