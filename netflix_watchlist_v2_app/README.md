@@ -134,6 +134,8 @@ Netflix 'de izlediğimiz filmler ve dizileri listeleyen sıralayan bir uygulama
 125. `watchlist.controller.dart` güncellendi. - 18.11.2026
 126. `gradle-wrapper.properties` içinde `distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.1-bin.zip` değişikliği yapıldı. - 18.11.2026
 127. `setting.gradle.kts` dosyası değiştirildi. - 27.11.2026
+128. `gradle-wrapper.properties` içinde `distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.2-bin.zip` değişikliği yapıldı. - 29.11.2026
+129. Uygulamada güncelleme ile çıkan hatalar sonucunda tüm kodlarda bulunan `import package:material_ui/material_ui.dart;` satırları `import package:flutter/material.dart;`olarak değiştirildi. Bu geçici bir çözüm. - 29.11.2026
 
 
 

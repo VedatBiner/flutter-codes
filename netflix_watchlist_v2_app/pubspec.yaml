@@ -2,7 +2,7 @@ name: netflix_watchlist_v2_app
 description: "Netflix watch list App v2"
 publish_to: 'none'
 
-version: 2.6.2+1
+version: 2.7.0+1
 
 environment:
   sdk: ">=3.10.0 <4.0.0"
@@ -43,6 +43,8 @@ dependencies:
   path_provider:                   # Belgeler/Geçici/İndirilenler dizinleri (platforma özel)
   path:                            # Dosya yolu işlemleri (join/dirname/extension)
 
+  material_ui: any
+  cupertino_ui: any
 dev_dependencies:
   flutter_test:
     sdk: flutter
