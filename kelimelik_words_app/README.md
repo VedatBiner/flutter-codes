@@ -235,6 +235,7 @@ bir chatGPT ortak çalışması :)
 228. `pubspec.yaml` dosyası değiştirildi. - 08.11.2026
 229. `gradle-wrapper.properties` içinde `distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.1-bin.zip` değişikliği yapıldı. - 18.11.2026
 230. `android/settings.gradle.kts` dosyası değiştirildi. - 18.11.2026
+231. `gradle-wrapper.properties` içinde `distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.3-bin.zip` değişikliği yapıldı. - 07.12.2026
 
 
 

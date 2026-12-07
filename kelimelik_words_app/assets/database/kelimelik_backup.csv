@@ -351,6 +351,7 @@ Argali,Yaban koyunu,29.01.2026
 Argo,Eğitimsiz kişilerin konuşma tarzı,15.12.2025
 Argolu,İçinde argo söz olan,15.12.2025
 Arı,Bir böcek türü / Saf / Temiz / Günahsız,15.12.2025
+Arıcı,Arı yetiştiren kimse,01.12.2026
 Arık,Ark / Zayıf,11.03.2026
 Arış,Kolun dirsekten parmaklara kadar bölümü / Çözgü,15.12.2025
 Arıtım,Petrol arıtma işi / Rafinaj,15.12.2025
@@ -856,6 +857,7 @@ Bitik,Kötü / Fena / Yapışık,15.12.2025
 Bitim,Son / Bitme işi,15.12.2025
 Bitki,Nebat / Otsu,15.12.2025
 Bitli,Cimri / Üstünde bit olan,15.12.2025
+Bitme,Bitmek işi / Bitiş,26.11.2026
 Bitmek,Tükenmek / Sona ermek,14.08.2026
 Biye,Elbisenin yaka,15.12.2025
 Biyel,Malinelerde hareketli bir kol,07.05.2026
@@ -1136,6 +1138,7 @@ Cüzi,Çok az,15.12.2025
 Çalak,Eline ayağına çabuk,15.12.2025
 Çalar,Ayırtı,15.12.2025
 Çalım,Kılıcın keskin yeri / Menzil / Erim,27.12.2025
+Çalışan,Alışma işini yapan kimse / Eleman,27.11.2026
 Çalkar,Tohumluk tahılı ayırmaya yarayan kalburlu araç / Çalkak / Çalkağı,06.03.2026
 Çalkı,Tırpan / Çalgıç,15.12.2025
 Çaltı,Diken / çalı,15.12.2025
@@ -1407,6 +1410,7 @@ Demo,Tanıtım gösterisi,15.12.2025
 Demre,Antalya ilçesi,15.12.2025
 Denek,Üzerinde deney yapılan,18.05.2026
 Deneme,Test,15.12.2025
+Denet,Denetleme işi / Teftiş,04.12.2026
 Deney,Deneyim / Tecrübe,27.12.2025
 Denge,Zihinsel,15.12.2025
 Deni,Alçak / Kötü / Kişiliksiz,15.12.2025
@@ -1433,6 +1437,7 @@ Detay,Ayrıntı,25.02.2026
 Detaylı,Ayrıntılı,27.02.2026
 Dev,Olağan üstü iri olan,15.12.2025
 Deva,İlaç / Çare,15.12.2025
+Devam,Sürme / Sürüp gitme,26.11.2026
 Deve,Hörgüçlü bir hayvan,15.12.2025
 Develi,Kayseri ilçesi,15.12.2025
 Develik,Develerin bağlandığı ve korunduğu bölüm,15.02.2026
@@ -1695,6 +1700,7 @@ Emir,Buyruk / Talimat / İstek,15.12.2025
 Emiş,Emme işi,21.02.2026
 Emişme,Emişmek işi,22.02.2026
 Emmi,Amca,10.02.2026
+Emrihak,Ölüm,05.12.2026
 Emtia,Mal,04.05.2026
 En,Genişlik / Damga,15.12.2025
 Enam,Yaratılmış bütün canlılar,15.12.2025
@@ -2250,6 +2256,7 @@ Hava,Gökyüzü / Esinti,15.12.2025
 Havan,Havan topu,12.04.2026
 Havana,Küba başkenti,14.04.2026
 Havi,İçinde bulunduran / Kapsayan,15.12.2025
+Havit,İçine pul konulması için hazırlanmış bir tür kılıf,03.12.2026
 Havlı,Havı olan,15.12.2025
 Havran,Balıkesir ilçesi,15.12.2025
 Havza,Samsun ilçesi,26.06.2026
@@ -2354,6 +2361,7 @@ Hürmet,Saygı,10.08.2026
 Hüzün,Gam / Keder / Sıkıntı,15.12.2025
 Iğdır,Bir ilimiz,16.03.2026
 Iğıl,Yavaş akan su,15.12.2025
+Iğrıp,Irıp,23.11.2026
 Ih,Deve çöktürme sesi,15.12.2025
 Ikıntı,Ikınma işi,08.10.2026
 Ilgar,Dizginleri çekilince atın dört nala koşması,15.12.2025
@@ -2390,6 +2398,7 @@ Isırık,Isıtılan yerde kalan iz,24.12.2025
 Iska,Hedefi tutturamama,15.12.2025
 Iskat,Düşürme / Aşağı atma,29.12.2025
 Issız,Tenha / Yaban,12.01.2026
+Istar,Halı dokunan tezgah,26.11.2026
 Işık,Bir yeri aydınlatmaya yarayan araç,15.12.2025
 Işıklı,Işığı olan / Ziyadar / Aydınlık,15.12.2025
 Işıl,Işıklı,15.12.2025
@@ -2904,6 +2913,7 @@ Kavun,Tatlı meyve çeşidi,15.12.2025
 Kay,Yağmur / Kusma,15.12.2025
 Kaya,Sert taş kütlesi / Kayaç,15.12.2025
 Kayak,Kar,15.12.2025
+Kayakçı,Kayak yapan sporcu,26.11.2026
 Kayalık,Kayası çok olan yer,04.08.2026
 Kayar,Eskiyen malların çivisini değiştirme işi,15.12.2025
 Kaygan,Kaydırıcı özelliği bulunan / Zıypak,23.01.2026
@@ -2914,6 +2924,7 @@ Kayış,Kayma işi,15.12.2025
 Kaymak,Krema,15.12.2025
 Kayme,Kağıt para / Kayime,15.12.2025
 Kaynar,Kaynamakta olan,10.02.2026
+Kayra,Lütuf / İhsan / İnayet,05.12.2026
 Kaz,Budala / Kuş türü,15.12.2025
 Kaza,İlçe / Kaymakamlık,15.12.2025
 Kazak,Kazakistan halkından olan,15.12.2025
@@ -2986,6 +2997,7 @@ Kerem,Soyluluk / Büyüklük / Asalet,15.12.2025
 Kerh,Tiksinme / İğrenme,15.12.2025
 Kerhen,İstemeyerek / Tiksinerek / İğrenerek,15.12.2025
 Kerim,Eli açık / Cömert / Soylu,15.12.2025
+Kerime,Kız evlat,29.11.2026
 Keriz,Geriz / Çirkef / Pislik / Eğlenti / Kumar,15.12.2025
 Kerte,Çentik / Derece / Radde,19.01.2026
 Kerti,Kerte / Bayat (ekmek,15.12.2025
@@ -3028,6 +3040,7 @@ Kığ,Koyun,15.12.2025
 Kığı,Kığ,15.12.2025
 Kıl,Keçi tüyü,15.12.2025
 Kılcal,Kıl gibi olan,26.03.2026
+Kılgın,Uygulamalı,06.12.2026
 Kılıç,Bir silah türü,15.12.2025
 Kılık,Kişinin giyimi,15.12.2025
 Kılıksız,Giyimi düzgün olmayan / Sünepe / Süfli / Kıyafetsiz,28.01.2026
@@ -3218,6 +3231,7 @@ Korkak,Olmayacak şeylerden korkan kimse,23.12.2025
 Koro,Müzik eseri seslendiren topluluk,15.12.2025
 Korsan,Deniz haydudu,03.08.2026
 Korse,İnce görünmek için kullanılan iç giysi,15.12.2025
+Korseli,Korsesi olan,26.11.2026
 Kort,Tenis oynanan alan,15.12.2025
 Koru,Küçük orman,15.12.2025
 Korucu,Orman veya kır bekçisi,11.01.2026
@@ -3290,6 +3304,7 @@ Kubat,Kaba / Biçimsiz,15.12.2025
 Kubbe,Kümbet / Yarım küre bçiminde olan,05.09.2026
 Kucak,Ortam / Ocak,15.12.2025
 Kudret,Güç / Erk / İktidar,15.12.2025
+Kudüm,Mehter takımında kullanılan bir tür davul,01.12.2026
 Kufi,Arap yazısı türü,10.02.2026
 Kuğu,Perde ayaklı bir su kuşu,15.12.2025
 Kuka,Dantel ipi yumağı,15.12.2025
@@ -3312,6 +3327,7 @@ Kuman,Kıpçak,15.12.2025
 Kumanya,Yolluk yiyecek,15.12.2025
 Kumar,Ortaya para konarak oynanan talih oyunu,15.12.2025
 Kumaş,Makinede dokunmuş dokuma,15.12.2025
+Kumcu,Kum satan kinse,28.11.2026
 Kumla,Kumluk yer,15.12.2025
 Kumral,Koyu Sarı / Açık kestane rengi,17.01.2026
 Kumuk,Dağıstan'da bir Türk boyu,15.12.2025
@@ -3327,7 +3343,7 @@ Kural,Uyulması gereken ilke,15.12.2025
 Kurallı,Kuralı olan,15.06.2026
 Kuram,Soyut bilgi,15.12.2025
 Kurca,Karıştırma / Kaşıma,15.12.2025
-Kurgu,Telkin / Uygulamaya geçmeyen açıklayıcı düşünce,17.12.2025
+Kurgu,Telkin / Uygulamaya geçmeyen açıklayıcı düşünce / Spekülasyon,15.12.2025
 Kurma,Kurmak işi / Prefabrik,06.04.2026
 Kurna,Hamamlardaki küçük tekne,15.12.2025
 Kurs,Ağırşak / Belli konuda başarı kazandırmak amacıyla yapılan eğitim etkinlği,15.12.2025
@@ -3337,6 +3353,7 @@ Kurul,Heyet / Konsey / Asamble,11.01.2026
 Kurum,Bacada biriken is,15.12.2025
 Kuruma,Kurumak işi,15.12.2025
 Kurun,Çağ,15.12.2025
+Kurut,Kurutulmuş süt ürünü,01.12.2026
 Kuş,Uçucu hayvanların ortak adı,15.12.2025
 Kuşak,Bele satılan uzun ve enli kumaş,15.12.2025
 Kuşe,Kaygan kağıt,15.12.2025
@@ -3345,6 +3362,7 @@ Kuşetli,Kuşeti olan,15.12.2025
 Kuşlak,av kuşları bol olan yer,15.12.2025
 Kut,Mutluluk / Rahmet / Bereket,15.12.2025
 Kutan,Saka kuşu,15.12.2025
+Kutlu,Uğurlu,05.12.2026
 Kutu,Kapaklı kap,15.12.2025
 Kutur,Köşegen,15.12.2025
 Kuvöz,Yaşanak,15.12.2025
@@ -3662,6 +3680,7 @@ Maşalı,Maşası olan,15.12.2025
 Maşer,İnsan topluluğu,23.03.2026
 Maşuk,Sevilen erkek,15.12.2025
 Mat,Parlak olmayan,15.12.2025
+Matador,Boğa güreşçisi,05.12.2026
 Matara,Deri veya metal su kabı,15.12.2025
 Matine,Gündüz gösterimi,09.03.2026
 Matiz,Çok sarhoş,15.12.2025
@@ -4783,6 +4802,7 @@ Sıla,Yakınlara kavuşma,15.12.2025
 Sınık,Kırık / Çıkık,01.01.2026
 Sıpa,Eşek yavrusu,15.12.2025
 Sır,Gizli yöntem,15.12.2025
+Sıralı,Sıralanmış / Dizili,30.11.2026
 Sırat,Sırat köprüsü / Yol,15.12.2025
 Sırcı,Sır tutan,15.12.2025
 Sırık,Değnekten uzun kalınca ağaç,15.12.2025
@@ -4836,6 +4856,7 @@ Sini,Bakır büyük tepsi,15.12.2025
 Sinik,Sinmiş / Yılık,15.12.2025
 Sinir,duyu ve hareket organlarının beyin ile iletişimini sağlayan teller,15.12.2025
 Siniş,Sinme işi,15.12.2025
+Siper,Korunulacak yer / Dulda,06.12.2026
 Sipsi,Gemici düdüğü,15.12.2025
 Siren,Tiz ses çıkaran uyarıcı alet / Deniz kızı,15.12.2025
 Siret,Özgeçmiş,15.12.2025
@@ -4959,6 +4980,7 @@ Sutlu,Birleşiminde sut bulunan,01.09.2026
 Sü,Asker / Çeri,15.12.2025
 Süfli,Hırpani / Kılıksız,12.04.2026
 Sükse,Başarı / Gösteriş,23.04.2026
+Sülale,Soy / Hısım / Akraba,04.12.2026
 Sülük,Kan yedavisinde kullanılan bir hayvan,05.04.2026
 Sülün,Bir kuş türü,15.12.2025
 Sümek,Eğirilmek için yumak haline getirilmiş yün,22.09.2026
@@ -5003,6 +5025,7 @@ Süzme,Süzmek işi,17.10.2026
 Şalt,Şalter,15.12.2025
 Şam,Suriye başkenti,15.12.2025
 Şama,Bal mumuna batırılmış fitil,15.12.2025
+Şamalı,Şama ile yapılmış,03.12.2026
 Şaman,Kam / Büyü yapan gelecekten haber veren kimse,15.12.2025
 Şamani,Şamanist,26.12.2025
 Şamar,Açık elle yüze vurulan tokat/ beşkardeş,15.12.2025
@@ -5386,6 +5409,7 @@ Tıraş,Saç sakal kesme işi / Yülüme,15.12.2025
 Tırcı,Tır kullanan kimse,02.01.2026
 Tırık,Bir nesnenin ard arda iki kez yere vurmasından çıkan ses,15.12.2025
 Tırıl,Çıplak / Zayıf,15.12.2025
+Tırıs,Atın kısa adımlarla hızlı yürüyüşü,21.11.2026
 Tırnak,Parmak uçlarını örten boynuzsu tabaka,15.12.2025
 Tırt,İşe yaramayan kimse,15.12.2025
 Tırtıl,Yumurtadan çıkan kelebek kurtçuklarının ilk hali,15.12.2025
@@ -5411,6 +5435,7 @@ Tiril,Zayıf / Kansız / Sıska,18.02.2026
 Tirit,Yaşlı ve zayıf kimse / Et suyu na bayat ekmekle yapılan yemek,15.12.2025
 Tirsi,Hamsigillerden bir balık,15.12.2025
 Tirşe,Yeşil mavi arası bir renk / Parşömen,15.12.2025
+Titiz,Temizliğe aşırı düşkün kimse,06.12.2026
 Titr,San,15.12.2025
 Tiz,İnce ses,15.12.2025
 Tofu,Soya eti,15.12.2025
@@ -5421,6 +5446,7 @@ Toka,El sıkışma / Saç toplama aracı,15.12.2025
 Tokaç,Çamaşır yıkamada kullanılan tahta yassı tıkmsv,10.03.2026
 Tokalı,Tokası olan,15.12.2025
 Tokat,Bir ilimiz,15.12.2025
+Tokatlı,Tokat ilinden olan kimse,02.12.2026
 Tol,Küçük köy / kulübe,15.12.2025
 Tolga,Miğfer,09.03.2026
 Tolu,Kuyudan su çıkarılan tahta ya da çinko kova,15.12.2025
@@ -5451,6 +5477,7 @@ Tost,Içine peynir vs. konan kızartılmış ekmek,15.12.2025
 Tosun,Danalıkyan yeni çıkan genç boğa,15.12.2025
 Tosya,Kastamonu ilçesi,15.12.2025
 Total,Bütünsel,15.12.2025
+Totem,Kutsal sayılan hayvan ağaç gibi nesne,19.11.2026
 Toto,Kıç / Popo,24.01.2026
 Toy,Deneyimsiz/ Çaylak / Acemi,15.12.2025
 Toz,küçük parçacıklar,15.12.2025
@@ -5593,6 +5620,7 @@ Us,Akıl,15.12.2025
 Usare,Öz su,18.01.2026
 Usat,Asiler/ İsyancılar / Başkaldıranlar,15.12.2025
 Usçu,Akılcı,09.02.2026
+Uslanma,Uslanmak işi,01.12.2026
 Uslu,Akıllı / Zeki,31.08.2026
 Usta,Becerikli / Mahir,15.12.2025
 Usul,Yöntem / Tarz / Metot,15.12.2025
@@ -5669,6 +5697,7 @@ Uzuv,Organ / Parça / Unsur,02.10.2026
 Vacip,İslam dinine göre yapılması gerekli olan,15.12.2025
 Vade,Süre / Mühlet / Mehil,15.12.2025
 Vadi,İki dağ arasındaki çukurca geçit,15.12.2025
+Vaduz,Liechtenstein başkenti,30.11.2026
 Vagon,Yük veya yolcu taşıyan demiryolu aracı,15.12.2025
 Vah,Yazık anlamında söz,15.12.2025
 Vaha,Çöllerde bulunan tarım bölgesi,15.12.2025
@@ -5789,6 +5818,7 @@ Yalak,Hayvanların su içtiği taş veya tahta kap,29.12.2025
 Yalaka,Dalkavuk / Sırnaşık,15.12.2025
 Yalan,Doğru olmayan söz / Uydurma / Kıtır,30.01.2026
 Yalaz,Alev,15.12.2025
+Yalçın,Dik / Sarp,27.11.2026
 Yalı,Su kıyısında büyük görkemli ev,15.12.2025
 Yalım,Alev / Kılıcın keskin yüzü,20.01.2026
 Yalın,Sade/ Alev,15.12.2025
@@ -5922,6 +5952,7 @@ Yetik,Yetişmiş / Erişmiş,15.12.2025
 Yetinme,İktifa / Kanaat / Yetinmek durumu,15.12.2025
 Yetiş,Yardım isteme sözü,15.12.2025
 Yetkin,Olgun / Kamil / Mükemmel,15.04.2026
+Yetme,Yetmek işi,29.11.2026
 Yezit,Hilekar / Sahtekar,17.05.2026
 Yıkama,Yıkama işi,02.04.2026
 Yıkı,Harabe,15.12.2025
@@ -6006,6 +6037,7 @@ Zamk,Yapıştırıcı,15.12.2025
 Zamlı,Fiyatı arttırılmış / Bindirimli,15.12.2025
 Zan,Sanı,15.12.2025
 Zanaat,El ustalığı isteyen işler,15.12.2025
+Zanka,Iki atlı kızak,06.12.2026
 Zanlı,Şüpheli,15.12.2025
 Zar,Ince perde veya örtü / tavla oyun aracı,15.12.2025
 Zara,Sivas ilçesi,08.01.2026
