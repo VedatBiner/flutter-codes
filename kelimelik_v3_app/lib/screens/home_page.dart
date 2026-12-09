@@ -6,12 +6,21 @@
 
 // 📌 Dart hazır paketleri
 import 'dart:async';
+import 'dart:developer';
 
 /// 📌 Flutter hazır paketleri
 import 'package:material_ui/material_ui.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:device_info_plus/device_info_plus.dart';
+import 'package:provider/provider.dart';
 
 /// 📌 Yardımcı yüklemeler burada
 import '../models/item_model.dart';
+import '../constants/file_info.dart';
+import '../utils/download_directory_helper.dart';
+import '../db/db_helper.dart';
+import '../providers/item_count_provider.dart';
+import '../utils/file_creator.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key, required String title});
@@ -48,6 +57,87 @@ class _HomePageState extends State<HomePage> {
   static const tag = 'home_page';
 
   final FocusNode _searchFocusNode = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+
+    /// 🔹 Download klasörü hazırlığı (1 kez)
+    _prepareDownloadDirectory();
+
+    /// 🔹 Cihaz bilgisi log
+    _logDeviceInfo();
+
+    /// 🔹 Uygulama versiyon bilgisi
+    _getAppVersion();
+
+    /// 🔹 İlk veri yüklemesi
+    loadData();
+  }
+
+  @override
+  void dispose() {
+    // Debounce timer ’ı ve controller ’ı düzgün kapat
+    _searchFocusNode.dispose();
+    _searchDebounce?.cancel();
+    searchController.dispose();
+    super.dispose();
+  }
+
+  /// 📌 Versiyonu al
+  void _getAppVersion() async {
+    final info = await PackageInfo.fromPlatform();
+    if (!mounted) return;
+    setState(() => appVersion = 'Versiyon: ${info.version}');
+  }
+
+  /// 📌 Cihaz bilgilerini log 'a yazar
+  Future<void> _logDeviceInfo() async {
+    final plugin = DeviceInfoPlugin();
+    final android = await plugin.androidInfo;
+    log(logLine, name: tag);
+    log("📱 Cihaz: ${android.model}", name: tag);
+    log("🧩 Android Sürüm: ${android.version.release}", name: tag);
+    log("🛠 API: ${android.version.sdkInt}", name: tag);
+    log(logLine, name: tag);
+  }
+
+  /// 📌 Download dizinini kontrol eder ve gerekirse oluşturur.
+  Future<void> _prepareDownloadDirectory() async {
+    final dir = await prepareDownloadDirectory();
+
+    log(logLine, name: tag);
+    if (dir != null) {
+      log("📂 Download klasörü hazır: ${dir.path}", name: tag);
+    } else {
+      log("⚠️ Download klasörü hazırlanamadı.", name: tag);
+    }
+    log(logLine, name: tag);
+  }
+
+  /// 📌 İlk açılışta ve menüden tetiklendiğinde veri akışını başlatır.
+  Future<void> loadData() async {
+    setState(() => isLoadingJson = true);
+    await initializeAppDataFlow(context);
+    await _loadWords(); // Veritabanından kelimeleri yükle
+    if (!mounted) return;
+    setState(() => isLoadingJson = false);
+  }
+
+  /// 🔄  Kelimeleri veritabanından yeniden oku
+  Future<void> _loadWords() async {
+    allWords = await DbHelper.instance.getRecords();
+    final count = await DbHelper.instance.countRecords();
+
+    if (!mounted) return;
+    setState(() => words = allWords);
+
+    // 🔥 Provider sayacı
+    Provider.of<WordCountProvider>(context, listen: false).setCount(count);
+
+    log('📦 Toplam kayıt sayısı: $count', name: tag);
+    log(logLine, name: tag);
+  }
 
   @override
   Widget build(BuildContext context) {

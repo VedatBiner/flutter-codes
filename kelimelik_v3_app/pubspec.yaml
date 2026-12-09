@@ -3,7 +3,7 @@ description: "A new Flutter project."
 
 publish_to: 'none'
 
-version: 3.0.4+1
+version: 3.0.9+1
 
 environment:
   sdk: ^3.14.2
@@ -28,7 +28,29 @@ dependencies:
   sqflite:                         # Cihaz içi SQLite (CRUD)
   path_provider:                   # Belgeler/Geçici/İndirilenler dizinleri (platforma özel)
   path:                            # Dosya yolu işlemleri (join/dirname/extension)
-  package_rename: ^1.10.1
+
+  # -----------------------------
+  # İhracat / Paylaşım / Excel
+  # -----------------------------
+  syncfusion_flutter_xlsio:        # XLSX üretimi (hücre biçimlendirme, AutoFilter, auto-fit)
+
+  # -----------------------------
+  # Uygulama bilgisi
+  # -----------------------------
+  package_info_plus:               # Uygulama sürümü, build numarası, paket adı
+  device_info_plus:                # Cihaz modeli, Android/iOS sürümü
+
+  # -----------------------------
+  # İzinler
+  # -----------------------------
+  permission_handler:              # Çalışma zamanı izinleri (Android/iOS)
+
+  # -----------------------------
+  # Listeleme / UX yardımcıları
+  # -----------------------------
+  elegant_notification:            # Modern toast/notification bileşenleri
+
+  # package_rename: ^1.10.1
 
 dev_dependencies:
   flutter_test:
@@ -49,10 +71,10 @@ flutter:
       fonts:
         - asset: assets/fonts/oswald.ttf
 
-package_rename_config:
-  android:
-    app_name: "kelimelik_v3_app"  # Uygulamanın görünen adı
-    package_name: "aa.vb.kelimelik_v3_app"  # Yeni applicationId
-  ios:
-    app_name: "kelimelik_v3_app"
-    package_name: " aa.vb.kelimelik_v3_app"
+# package_rename_config:
+#  android:
+#    app_name: "kelimelik_v3_app"  # Uygulamanın görünen adı
+#    package_name: "aa.vb.kelimelik_v3_app"  # Yeni applicationId
+#  ios:
+#    app_name: "kelimelik_v3_app"
+#    package_name: " aa.vb.kelimelik_v3_app"
