@@ -1,0 +1,58 @@
+name: kelimelik_v3_app
+description: "A new Flutter project."
+
+publish_to: 'none'
+
+version: 3.0.4+1
+
+environment:
+  sdk: ^3.14.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  material_ui: ^1.1.0
+
+  cupertino_icons: ^1.0.8
+
+  # -----------------------------
+  # Durum yönetimi / Modelleme
+  # -----------------------------
+  provider:                        # ChangeNotifier tabanlı state management
+  equatable:                       # Model/state sınıflarında değer temelli eşitlik (==/hashCode)
+
+  # -----------------------------
+  # Veritabanı / Depolama
+  # -----------------------------
+  sqflite:                         # Cihaz içi SQLite (CRUD)
+  path_provider:                   # Belgeler/Geçici/İndirilenler dizinleri (platforma özel)
+  path:                            # Dosya yolu işlemleri (join/dirname/extension)
+  package_rename: ^1.10.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+flutter:
+
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/database/
+
+  fonts:
+    - family: Oswald
+      fonts:
+        - asset: assets/fonts/oswald.ttf
+
+package_rename_config:
+  android:
+    app_name: "kelimelik_v3_app"  # Uygulamanın görünen adı
+    package_name: "aa.vb.kelimelik_v3_app"  # Yeni applicationId
+  ios:
+    app_name: "kelimelik_v3_app"
+    package_name: " aa.vb.kelimelik_v3_app"
