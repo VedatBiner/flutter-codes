@@ -139,6 +139,50 @@ class _HomePageState extends State<HomePage> {
     log(logLine, name: tag);
   }
 
+  /// 🔍  Arama filtreleme (DEBOUNCE ’LU)
+  ///
+  /// Her tuşta hemen filtre yapmak yerine 250 ms bekler.
+  /// Böylece klavye animasyonu akıcı olur, liste kasmaz.
+  void _filterWords(String query) {
+    // Boş arama → direkt tüm listeyi göster
+    if (query.trim().isEmpty) {
+      _searchDebounce?.cancel();
+      if (!mounted) return;
+      setState(() => words = allWords);
+      return;
+    }
+
+    // Önceki timer ’ı iptal et
+    if (_searchDebounce?.isActive ?? false) {
+      _searchDebounce!.cancel();
+    }
+
+    // 250 ms sonra aramayı çalıştır
+    _searchDebounce = Timer(const Duration(milliseconds: 250), () {
+      final q = query.toLowerCase();
+
+      final filtered = allWords.where((word) {
+        return word.word.toLowerCase().contains(q) ||
+            word.meaning.toLowerCase().contains(q);
+      }).toList();
+
+      if (!mounted) return;
+      setState(() => words = filtered);
+    });
+  }
+
+  /// ❌  Aramayı temizle
+  void _clearSearch() {
+    searchController.clear();
+    _searchDebounce?.cancel();
+    setState(() {
+      isSearching = false;
+      words = allWords;
+    });
+  }
+
+
+
   @override
   Widget build(BuildContext context) {
     return const Placeholder();

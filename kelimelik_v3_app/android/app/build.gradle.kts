@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "aa.vb.kelimelik_v3_app"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

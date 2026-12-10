@@ -153,7 +153,7 @@ Future<void> copyBackupsToDownloadAndCleanup() async {
   if (!await tempBackupDir.exists()) return;
 
   final downloadDir = Directory(
-    '/storage/emulated/0/Download/kelimelik_words_app',
+    '/storage/emulated/0/Download/kelimelik_v3_app',
   );
 
   if (!await downloadDir.exists()) {

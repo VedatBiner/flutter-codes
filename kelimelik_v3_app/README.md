@@ -30,5 +30,8 @@ Kelimelik Uygulaması arayüz değişikliği
 26. `fc_files` dizini içine `csv_helper.dart` ve `excel_helper.dart` dosyası oluşturuldu. - 09.12 2026
 27. `sync_fusion_flutter_xlsio` paketi eklendi. - 09.12.2026
 28. `fc_files` dizini içine `json_helper.dart`, `sync_helper.dart` ve `fc_report` dosyası eklendi. - 09.12.206
-29. 
+29. `app/buld.gradle.kts` dosyası güncellendi. - 10.12.2026
+30. `AndroidManifest.xml` dosyasında yetki güncellemesi yapıldı. - 10.12.2026
+31. `file_crator.dart` dosyası güncellendi. - 10.12.2026
+32. 
 
