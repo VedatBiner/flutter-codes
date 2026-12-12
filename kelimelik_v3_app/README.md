@@ -33,5 +33,25 @@ Kelimelik Uygulaması arayüz değişikliği
 29. `app/buld.gradle.kts` dosyası güncellendi. - 10.12.2026
 30. `AndroidManifest.xml` dosyasında yetki güncellemesi yapıldı. - 10.12.2026
 31. `file_crator.dart` dosyası güncellendi. - 10.12.2026
-32. 
+32. `widgets` dizinine `custom_app_bar.dart` dosyası eklendi. - 10.12.2026
+33. `font_awesome_flutter` paketi eklendi. - 10.12.2026
+34. `widgets` altına `custom_drawer.dart` dosyası eklendi. - 10.12.2026
+35. `widgets\drawer_widgets` dizini açıldı. Bu dizine `drawer_stat_tile.dart` eklendi. - 10.12.2026
+36. `screens` dizini altına `words_stats_page.dart` dosyası eklendi. - 10.12.2026
+37. `fl_chart` paketi eklendi. - 10.12.2026
+38. `constants` dizini altına `chart_colors.dart` dosyası eklendi. 10.12.2026
+39. `widgets` dizini altına `word_lenth_legend.dart` dosyası eklendi. - 10.12.2026
+40. `drawer_widgets` dizini altına `draawer_backup_tile` dosyası eklendi. - 10.12.2026
+41. `utils` dizini altına `backup_notification_helper.dart` dosyası eklendi. - 10.12.2026
+42. `services` dizini altına `export_items.dart` dosyası eklendi. - 10.12.2026
+43. `drawer_widgets` dizini altına `drawer_info_padding_tile.dart`, `drawer_share_tile.dart` ve `drawer_title.dart` dosyası eklendi. - 10.12.2026
+44. `utils` dizini altına `share_helper.dart` dosyası eklendi. - 10.12.2026
+45. `share_plus` paketi eklendi. -10.12.2026
+46. `widgets` dizini altına `custom_fab.dart` dosyası eklendi. - 10.12.2026
+47. `screens` dizini altına `item_list.dart` dosyası eklendi. - 10.12.2026
+48. `active_word_count_provider.dart` dosyası `active_word_card_provider.dart` olarak değiştirildi. - 10.12.2026
+49. `widgets` dizini altına `item_actions.dart`, `item_card.dart`, `item_action_buttons.dart` ve `confirmation_dialog.dart` dosyası eklendi. - 10.12.2026
+50. `home_page.dart` dosyası düzeltildi. - 10.12.2026
+51. `android/build.gradle.kts` dosyası güncellendi. - 12.12.2026
+52. 
 

@@ -1,6 +1,6 @@
 import '../screens/home_page.dart';
 
-import '../providers/active_word_count_provider.dart';
+import 'providers/active_word_card_provider.dart';
 import '../providers/item_count_provider.dart';
 import '../theme.dart';
 

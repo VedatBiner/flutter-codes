@@ -21,6 +21,11 @@ import '../utils/download_directory_helper.dart';
 import '../db/db_helper.dart';
 import '../providers/item_count_provider.dart';
 import '../utils/file_creator.dart';
+import '../providers/active_word_card_provider.dart';
+import '../widgets/custom_app_bar.dart';
+import '../widgets/custom_drawer.dart';
+import '../widgets/custom_fab.dart';
+import '../screens/item_list.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key, required String title});
@@ -181,10 +186,115 @@ class _HomePageState extends State<HomePage> {
     });
   }
 
-
-
+  // 🖼️  UI
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Stack(
+      children: [
+        SafeArea(
+          child: Scaffold(
+            key: _scaffoldKey,
+
+            onDrawerChanged: (isOpen) {
+              if (isOpen) {
+                // 🔥 Drawer AÇILDI → açık kartları kapat
+                Provider.of<ActiveWordCardProvider>(
+                  context,
+                  listen: false,
+                ).close();
+
+                // 🔍 Arama açıksa onu da kapat
+                if (isSearching) {
+                  _clearSearch();
+                }
+              }
+            },
+
+            // 📜 AppBar
+            appBar: PreferredSize(
+              preferredSize: const Size.fromHeight(64),
+              child: CustomAppBar(
+                isSearching: isSearching,
+                searchController: searchController,
+                searchFocusNode: _searchFocusNode,
+                onSearchChanged: _filterWords,
+                onClearSearch: _clearSearch,
+                onStartSearch: () {
+                  setState(() {
+                    _suspendList = true;
+                    isSearching = true;
+                  });
+
+                  // 🔥 klavye UI sakinleşince gelsin
+                  Future.delayed(const Duration(milliseconds: 120), () {
+                    if (!mounted) return;
+                    _searchFocusNode.requestFocus();
+
+                    // listeyi geri aç
+                    setState(() {
+                      _suspendList = false;
+                    });
+                  });
+                },
+
+                itemCount: words.length,
+                onDrawerPressed: () {
+                  if (isSearching) {
+                    _clearSearch(); // 🔥 ARAMA KAPANIR
+                  }
+                  _scaffoldKey.currentState?.openDrawer(); // 🔥 DRAWER AÇILIR
+                },
+              ),
+            ),
+
+            /// 📁 Drawer
+            drawer: CustomDrawer(
+              onDatabaseUpdated: _loadWords,
+              appVersion: appVersion,
+              isFihristMode: isFihristMode,
+              onToggleViewMode: () {
+                setState(() => isFihristMode = !isFihristMode);
+              },
+              onCloseSearch: _clearSearch,
+              //  ⬇️  Yeni imzalı geri-çağrı
+              onLoadJsonData:
+                  ({
+                required BuildContext
+                ctx, // Drawer ’dan gelir, kullanmıyoruz
+                required void Function(
+                    bool loading,
+                    double prog,
+                    String? currentWord,
+                    Duration elapsedTime,
+                    )
+                onStatus,
+              }) async {
+                onStatus(true, 0, 'Veriler hazırlanıyor...', Duration.zero);
+                await initializeAppDataFlow(context);
+                await _loadWords();
+                onStatus(false, 1, 'Tamamlandı', Duration.zero);
+              },
+            ),
+
+            /// 📄  Liste gövdesi
+            /// Bir süre ikinci seçenek iptal
+            // body: isFihristMode
+            //     ? AlphabetWordList(words: words, onUpdated: _loadWords)
+            //     : WordList(words: words, onUpdated: _loadWords),
+
+            /// Geçici olarak sadece alfabetik liste olsun
+            body: _suspendList
+                ? const SizedBox.shrink() // 👈 klavye açılırken liste çizilmez
+                : ItemList(words: words, onUpdated: _loadWords),
+
+            // ➕  FAB
+            floatingActionButton: CustomFAB(
+              refreshWords: _loadWords,
+              clearSearch: _clearSearch,
+            ),
+          ),
+        ),
+      ],
+    );
   }
 }

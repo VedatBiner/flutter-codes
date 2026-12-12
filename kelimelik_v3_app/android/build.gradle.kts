@@ -22,3 +22,26 @@ subprojects {
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
 }
+
+// ======================================================
+// share_plus - Android SDK 37 uyumluluk düzenlemesi
+// ======================================================
+
+subprojects {
+    if (name == "share_plus") {
+        plugins.withId("com.android.library") {
+            extensions.configure<
+                    com.android.build.api.variant.LibraryAndroidComponentsExtension
+                    > {
+                finalizeDsl {
+                    it.compileSdk = 37
+
+                    println(
+                        "[Kelimelik V3] share_plus compileSdk = ${it.compileSdk}"
+                    )
+                }
+            }
+        }
+    }
+}
+
