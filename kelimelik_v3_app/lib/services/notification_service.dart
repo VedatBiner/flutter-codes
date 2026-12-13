@@ -22,7 +22,7 @@ class NotificationService {
     // ⬇️ Yeni: opsiyonel override
     double? width,
     double? height,
-    Duration duration = const Duration(seconds: 6),
+    Duration duration = const Duration(seconds: 3),
   }) {
     // Ekran boyutuna göre makul ölçüler (override edilebilir)
     final size = MediaQuery.sizeOf(context);

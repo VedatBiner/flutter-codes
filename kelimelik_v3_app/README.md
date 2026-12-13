@@ -53,5 +53,8 @@ Kelimelik Uygulaması arayüz değişikliği
 49. `widgets` dizini altına `item_actions.dart`, `item_card.dart`, `item_action_buttons.dart` ve `confirmation_dialog.dart` dosyası eklendi. - 10.12.2026
 50. `home_page.dart` dosyası düzeltildi. - 10.12.2026
 51. `android/build.gradle.kts` dosyası güncellendi. - 12.12.2026
-52. 
+52. Uygulama ikonu değiştirildi - 13.12.2026
+53. `AndroidManifest.xml` dosyası güncellendi. - 13.12.2026
+54. `notification_service.dart` dosyası güncellendi. - 13.12.2026
+55. 
 

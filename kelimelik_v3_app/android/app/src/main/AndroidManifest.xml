@@ -4,7 +4,7 @@
     <!-- Android 10 (API 29) ve öncesi için eski depolama izni -->
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <application
-        android:label="kelimelik_v3_app"
+        android:label="kelimelik v3"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
