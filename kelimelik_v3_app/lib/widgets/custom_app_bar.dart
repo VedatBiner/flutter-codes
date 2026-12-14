@@ -50,58 +50,62 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       /// 🔍 Arama modu
       title: isSearching
           ? SafeTextField(
-        focusBorderColor: menuColor,
-        controller: searchController,
-        autofocus: false,
-        onChanged: onSearchChanged,
-        focusNode: searchFocusNode,
-        fillColor: Colors.white,
-        hint: 'Kelime ara ...',
-        hintStyle: hintStil,
-        height: 8,
-        // width: 12,
+              focusBorderColor: menuColor,
+              controller: searchController,
+              autofocus: false,
+              onChanged: onSearchChanged,
+              focusNode: searchFocusNode,
+              fillColor: Colors.white,
+              hint: 'Kelime ara ...',
+              hintStyle: hintStil,
+              height: 8,
+              // width: 12,
 
-        /// Silme butonu
-        suffixIcon: IconButton(
-          icon: const FaIcon(FontAwesomeIcons.eraser, color: Colors.red),
-          onPressed: () {
-            searchController.clear();
-            onSearchChanged('');
-          },
-        ),
-      )
+              /// Silme butonu
+              suffixIcon: IconButton(
+                icon: const FaIcon(FontAwesomeIcons.eraser, color: Colors.red),
+                onPressed: () {
+                  searchController.clear();
+                  onSearchChanged('');
+                },
+              ),
+            )
           : Consumer<WordCountProvider>(
-        builder: (context, wordCountProvider, _) {
-          return Text(
-            'Kelimelik (${wordCountProvider.count})',
-            style: itemCountStil,
-          );
-        },
-      ),
+              builder: (context, wordCountProvider, _) {
+                return Text(
+                  'Kelimelik (${wordCountProvider.count})',
+                  style: itemCountStil,
+                );
+              },
+            ),
 
       /// 🔧 Aksiyonlar
       actions: [
+        // ==========================================================
+        // 🔍 ARAMA BAŞLATMA / KAPATMA BUTONU
+        // ==========================================================
+
         isSearching
             ? IconButton(
-          tooltip: "Aramayı kapat",
-          color: menuColor,
-          icon: Image.asset(
-            "assets/images/close.png",
-            width: 48,
-            height: 48,
-          ),
-          onPressed: onClearSearch,
-        )
+                tooltip: "Aramayı kapat",
+                color: menuColor,
+                icon: Image.asset(
+                  "assets/images/close.png",
+                  width: 48,
+                  height: 48,
+                ),
+                onPressed: onClearSearch,
+              )
             : IconButton(
-          color: menuColor,
-          tooltip: "Aramayı başlat",
-          icon: Image.asset(
-            "assets/images/search.png",
-            width: 48,
-            height: 48,
-          ),
-          onPressed: onStartSearch,
-        ),
+                color: menuColor,
+                tooltip: "Aramayı başlat",
+                icon: Image.asset(
+                  "assets/images/search.png",
+                  width: 48,
+                  height: 48,
+                ),
+                onPressed: onStartSearch,
+              ),
       ],
     );
   }

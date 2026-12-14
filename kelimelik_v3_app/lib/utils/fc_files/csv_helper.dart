@@ -66,22 +66,6 @@ Future<void> _saveDeviceCsv(String content) async {
 }
 
 /// ------------------------------------------------------------
-/// 📌 CSV başlığında "Tarih" sütunu var mı?
-/// ------------------------------------------------------------
-bool _csvHasDateColumn(String csvRaw) {
-  if (csvRaw.isEmpty) return false;
-  final firstLine = csvRaw
-      .replaceAll('\r\n', '\n')
-      .replaceAll('\r', '\n')
-      .split('\n')
-      .first
-      .trim();
-
-  final headers = firstLine.split(',').map((e) => e.trim()).toList();
-  return headers.contains('Tarih');
-}
-
-/// ------------------------------------------------------------
 /// 📌 CSV satır sayısı
 /// ------------------------------------------------------------
 int _countCsvLines(String rawCsv) {
