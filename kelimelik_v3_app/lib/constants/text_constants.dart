@@ -146,3 +146,16 @@ const legendText = TextStyle(
   // fontWeight: FontWeight.bold,
   color: Colors.blue,
 );
+
+/// 📌 Baş Harf stili
+const letterText = TextStyle(
+  fontSize: 28,
+  color: Colors.amber,
+  fontWeight: FontWeight.bold,
+);
+
+/// 📌 Drawer Menü subtitle text stili
+var wordCountSubtitleText = const TextStyle(
+  color: Colors.white54,
+  fontSize: 16,
+);

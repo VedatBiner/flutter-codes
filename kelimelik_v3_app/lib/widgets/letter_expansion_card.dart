@@ -15,15 +15,13 @@ import 'package:material_ui/material_ui.dart';
 
 // 📌 Yardımcı yüklemeler
 import '../constants/color_constants.dart';
+import '../constants/text_constants.dart';
 
 class LetterExpansionCard extends StatelessWidget {
   final String letter;
 
-  // Test sayfasındaki kelimeler
-  final List<String> words;
-
   // Gerçek kelime sayısı
-  final int? wordCount;
+  final int wordCount;
 
   // Gerçek kelime kartları
   final Widget? content;
@@ -37,8 +35,7 @@ class LetterExpansionCard extends StatelessWidget {
   const LetterExpansionCard({
     super.key,
     required this.letter,
-    this.words = const [],
-    this.wordCount,
+    required this.wordCount,
     this.content,
     required this.isExpanded,
     required this.onTap,
@@ -46,11 +43,6 @@ class LetterExpansionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    // Gerçek veya test kelime sayısı
-    final count = wordCount ?? words.length;
-
     return AnimatedContainer(
       duration: const Duration(milliseconds: 300),
       curve: Curves.easeInOut,
@@ -59,19 +51,14 @@ class LetterExpansionCard extends StatelessWidget {
       // ==================================================
       // ÇERÇEVE TASARIMI
       // ==================================================
-
       decoration: BoxDecoration(
         color: drawerColor,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: drawerColor,
-          width: 2.0,
-        ),
+        border: Border.all(color: drawerColor, width: 2.0),
       ),
 
       child: Column(
         children: [
-
           // ==================================================
           // HARF BAŞLIĞI
           // ==================================================
@@ -85,78 +72,17 @@ class LetterExpansionCard extends StatelessWidget {
 
               child: Row(
                 children: [
-
                   // Harf kutusu
 
-                  Container(
-                    width: 48,
-                    height: 48,
-                    alignment: Alignment.center,
-
-                    decoration: BoxDecoration(
-                      color: colorScheme.primary,
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-
-                    child: Text(
-                      letter,
-                      style: TextStyle(
-                        fontSize: 28,
-                        fontWeight: FontWeight.bold,
-                        color: menuColor,
-                      ),
-                    ),
-                  ),
+                  buildContainer(),
 
                   const SizedBox(width: 14),
 
                   // Harf başlığı ve kelime sayısı
-
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment:
-                      CrossAxisAlignment.start,
-
-                      children: [
-
-                        Text(
-                          letter == '#'
-                              ? 'Diğer kelimeler'
-                              : '$letter ile başlayan kelimeler',
-
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                            color: menuColor,
-                          ),
-                        ),
-
-                        const SizedBox(height: 4),
-
-                        Text(
-                          '$count kelime',
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: menuColor,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  buildExpanded(wordCount),
 
                   // Açılır / kapanır ok
-
-                  AnimatedRotation(
-                    turns: isExpanded ? 0.5 : 0,
-                    duration:
-                    const Duration(milliseconds: 300),
-
-                    child: Icon(
-                      Icons.keyboard_arrow_down,
-                      size: 28,
-                      color: menuColor,
-                    ),
-                  ),
+                  buildAnimatedRotation(),
                 ],
               ),
             ),
@@ -165,16 +91,62 @@ class LetterExpansionCard extends StatelessWidget {
           // ==================================================
           // AÇILIR / KAPANIR İÇERİK
           // ==================================================
+          buildAnimatedSize(),
+        ],
+      ),
+    );
+  }
 
-          AnimatedSize(
-            duration: const Duration(milliseconds: 300),
-            curve: Curves.easeInOut,
-            alignment: Alignment.topCenter,
+  Container buildContainer() {
+    return Container(
+      width: 48,
+      height: 48,
+      alignment: Alignment.center,
 
-            child: isExpanded
-                ? Column(
+      decoration: BoxDecoration(
+        color: letterCircleColor,
+        shape: BoxShape.circle,
+      ),
+
+      child: Text(letter, style: letterText),
+    );
+  }
+
+  Expanded buildExpanded(int count) {
+    return Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+
+        children: [
+          Text(
+            letter == '#'
+                ? 'Diğer kelimeler'
+                : '$letter ile başlayan kelimeler',
+
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+              color: menuColor,
+            ),
+          ),
+
+          const SizedBox(height: 4),
+
+          Text('$count kelime', style: wordCountSubtitleText),
+        ],
+      ),
+    );
+  }
+
+  AnimatedSize buildAnimatedSize() {
+    return AnimatedSize(
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeInOut,
+      alignment: Alignment.topCenter,
+
+      child: isExpanded
+          ? Column(
               children: [
-
                 Divider(
                   height: 1,
                   thickness: 1,
@@ -183,61 +155,19 @@ class LetterExpansionCard extends StatelessWidget {
                   color: menuColor,
                 ),
 
-                // Gerçek WordCard listesi varsa göster.
-                // Yoksa test kelimelerini göster.
-
-                content ?? _buildTestWords(),
-
                 const SizedBox(height: 8),
               ],
             )
-                : const SizedBox(
-              width: double.infinity,
-              height: 0,
-            ),
-          ),
-        ],
-      ),
+          : const SizedBox(width: double.infinity, height: 0),
     );
   }
 
-  // ==========================================================
-  // TEST KELİMELERİ
-  // ==========================================================
+  AnimatedRotation buildAnimatedRotation() {
+    return AnimatedRotation(
+      turns: isExpanded ? 0.5 : 0,
+      duration: const Duration(milliseconds: 300),
 
-  Widget _buildTestWords() {
-    return Column(
-      children: List.generate(words.length, (index) {
-
-        return ListTile(
-
-          leading: CircleAvatar(
-            radius: 15,
-            backgroundColor:
-            menuColor.withValues(alpha: 0.20),
-
-            child: Text(
-              '${index + 1}',
-              style: TextStyle(
-                fontSize: 12,
-                color: menuColor,
-              ),
-            ),
-          ),
-
-          title: Text(
-            words[index],
-            style: TextStyle(
-              color: menuColor,
-            ),
-          ),
-
-          trailing: Icon(
-            Icons.chevron_right,
-            color: menuColor,
-          ),
-        );
-      }),
+      child: Icon(Icons.keyboard_arrow_down, size: 28, color: menuColor),
     );
   }
 }

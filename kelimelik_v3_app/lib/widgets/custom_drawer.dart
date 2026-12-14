@@ -51,13 +51,6 @@ class CustomDrawer extends StatelessWidget {
             Divider(thickness: 2, color: menuColor, height: 0),
             const SizedBox(height: 10),
 
-            /// 📌 Görünüm değiştirme
-            /// Bir süre iptal
-            // DrawerChangeViewTile(
-            //   isFihristMode: isFihristMode,
-            //   onToggleViewMode: onToggleViewMode,
-            // ),
-
             /// 📌 İstatistikler
             const DrawerStatTile(),
             const SizedBox(height: 8),
@@ -70,13 +63,6 @@ class CustomDrawer extends StatelessWidget {
             const DrawerShareTile(),
             const SizedBox(height: 8),
 
-            /// 📌 Veritabanını Yenile (SQL)
-            /// DrawerRenewDbTile(onLoadJsonData: onLoadJsonData),
-            /// Geçici iptal
-
-            /// 📌 Veritabanını Sıfırla
-            /// DrawerResetDbTile(onAfterReset: onDatabaseUpdated),
-            /// Geçici iptal
             Divider(color: menuColor, thickness: 2),
 
             /// 📌 Versiyon ve yazılım bilgisi

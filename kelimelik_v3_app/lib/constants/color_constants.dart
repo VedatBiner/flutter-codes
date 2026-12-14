@@ -42,3 +42,6 @@ Color cardPageColor = const Color(0xFFD0E3FF);
 
 /// 📌 Notification rengi burada belirleniyor.
 Color notificationColor = Colors.white;
+
+/// 📌 Alfabetik harf kutusu arka plan rengi
+const Color letterCircleColor = Color(0xFF2D563F);
