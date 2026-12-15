@@ -286,6 +286,7 @@ class _ItemListState extends State<ItemList>
 
             onTap: () => toggleLetter(letter),
 
+            // 📌 Gerçek kelime kartlarını gönder
             content: isExpanded
                 ? buildWordCards(letterWords)
                 : null,

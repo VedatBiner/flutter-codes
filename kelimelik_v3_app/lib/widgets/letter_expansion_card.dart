@@ -138,6 +138,10 @@ class LetterExpansionCard extends StatelessWidget {
     );
   }
 
+  // ==========================================================
+  // 📌 ANİMASYONLU KELİME LİSTESİ
+  // ==========================================================
+
   AnimatedSize buildAnimatedSize() {
     return AnimatedSize(
       duration: const Duration(milliseconds: 300),
@@ -146,19 +150,26 @@ class LetterExpansionCard extends StatelessWidget {
 
       child: isExpanded
           ? Column(
-              children: [
-                Divider(
-                  height: 1,
-                  thickness: 1,
-                  indent: 16,
-                  endIndent: 16,
-                  color: menuColor,
-                ),
+        children: [
+          // Ayırıcı çizgi
+          Divider(
+            height: 1,
+            thickness: 1,
+            indent: 16,
+            endIndent: 16,
+            color: menuColor,
+          ),
 
-                const SizedBox(height: 8),
-              ],
-            )
-          : const SizedBox(width: double.infinity, height: 0),
+          // 📌 Gerçek WordCard listesi
+          ?content,
+
+          const SizedBox(height: 8),
+        ],
+      )
+          : const SizedBox(
+        width: double.infinity,
+        height: 0,
+      ),
     );
   }
 

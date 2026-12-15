@@ -57,8 +57,9 @@ Kelimelik Uygulaması arayüz değişikliği
 53. `AndroidManifest.xml` dosyası güncellendi. - 13.12.2026
 54. `notification_service.dart` dosyası güncellendi. - 13.12.2026
 55. `letter_expansion_card.dart` dosyası eklendi. - 13.12.2026
-56. `home_page.dart`, `item_list.dart`ve `custom_app_bart.dart` dosyaları güncellendi. - 14.12.2026
+56. `home_page.dart`, `item_list.dart` ve `custom_app_bart.dart` dosyaları güncellendi. - 14.12.2026
 57. `csv_helper.dart` ve `share_helper.dart` dosyası güncellendi. - 14.12.2026
 58. `custom_drawer.dart`, `color_constants.dart` ve `text_constants.dart` dosyası güncellendi. - 14.12.2026
-59. 
+59. `letter_expansion_card.dart` ve `letter_expansion_card.dart` dosyaları güncellendi. - 15.12.2026
+60. 
 
