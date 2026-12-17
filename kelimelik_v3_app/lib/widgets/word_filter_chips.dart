@@ -88,7 +88,7 @@ class WordFilterChips extends StatelessWidget {
   }
 
   // ==========================================================================
-  // 🔘 OVAL FİLTRE BUTONU
+  // 🔘 GÖLGELİ OVAL FİLTRE BUTONU
   // ==========================================================================
 
   Widget _filterChip(WordFilterOption option) {
@@ -105,6 +105,22 @@ class WordFilterChips extends StatelessWidget {
       // 📌 Buton renkleri
       backgroundColor: drawerColor,
       selectedColor: letterCircleColor,
+
+      // ======================================================
+      // 📌 DİNAMİK GÖLGE AYARLARI
+      // ======================================================
+
+      // Gölge yüksekliği
+      elevation: selected ? 8.0 : 5.0,
+
+      // Seçili olmayan buton: orta koyulukta gölge
+      shadowColor: Colors.black.withValues(alpha: 0.50),
+
+      // Seçili buton: güçlü koyu gölge
+      selectedShadowColor: Colors.black.withValues(alpha: 0.80),
+
+      // Material yüzey renk değişimini engelle
+      surfaceTintColor: Colors.transparent,
 
       // 📌 Çerçeve ve tik işareti
       side: BorderSide.none,
