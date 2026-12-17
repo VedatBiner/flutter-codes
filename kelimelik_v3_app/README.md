@@ -62,5 +62,11 @@ Kelimelik Uygulaması arayüz değişikliği
 58. `custom_drawer.dart`, `color_constants.dart` ve `text_constants.dart` dosyası güncellendi. - 14.12.2026
 59. `letter_expansion_card.dart` ve `letter_expansion_card.dart` dosyaları güncellendi. - 15.12.2026
 60. `driver_share_tile.dart` dosyası güncellendi. - 17.12.2026
-61. 
+61. `models` dizininde `word_filter_options.dart` dosyası oluşturuldu. - 17.12.2026
+62. `widgets` dizininde `word_filter_chips.dart` dosyası oluşturuldu. - 17.12.2026
+63. `db_helper.dart` dosyası güncellendi. - 17.12.2026
+64. `utils` dizininde `word_date_helper.dart` dosyası oluşturuldu. - 17.12.2026
+65. `ìtem_list.dart` ve `home_page.dart` dosyası güncellendi. - 17.12.2026
+66. `letter_expansion_card.dart` dosyası güncellendi. - 17.12.2026
+67. 
 

@@ -1,20 +1,37 @@
 // 📃 <----- home_page.dart ----->
 //
-//  Ana ekran.  Fihrist / klasik liste, arama, çekmece menü, FAB
-//  ve JSON-dan veritabanı yenileme işlemlerini içerir.
+// ============================================================================
+// 🏠 HomePage – Kelimelik V3 Ana Ekranı
+// ============================================================================
 //
+// Özellikler:
+//
+// • Alfabetik Accordion kelime listesi
+// • Tarih bazlı kelime filtreleri
+// • Tarih bazlı kelime istatistikleri
+// • Debounce destekli arama
+// • Provider ile kelime sayısı yönetimi
+// • Provider ile aktif kelime kartı yönetimi
+// • Drawer menüsü
+// • Floating Action Button
+// • JSON → SQLite veri aktarımı
+// • Cihaz bilgileri
+// • Uygulama versiyon bilgileri
+// • Download klasörü yönetimi
+//
+// ============================================================================
 
 // 📌 Dart hazır paketleri
 import 'dart:async';
 import 'dart:developer';
 
-/// 📌 Flutter hazır paketleri
+// 📌 Flutter hazır paketleri
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:provider/provider.dart';
 
-/// 📌 Yardımcı yüklemeler burada
+// 📌 Yardımcı yüklemeler
 import '../models/item_model.dart';
 import '../constants/file_info.dart';
 import '../utils/download_directory_helper.dart';
@@ -22,274 +39,575 @@ import '../db/db_helper.dart';
 import '../providers/item_count_provider.dart';
 import '../providers/active_word_card_provider.dart';
 import '../utils/file_creator.dart';
+
+// 📌 Widget'lar
 import '../widgets/custom_app_bar.dart';
 import '../widgets/custom_drawer.dart';
 import '../widgets/custom_fab.dart';
-import '../screens/item_list.dart';
+
+// 📌 Ekranlar
+import 'item_list.dart';
+
+// ============================================================================
+// 🏠 HOMEPAGE
+// ============================================================================
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key, required String title});
+  const HomePage({
+    super.key,
+    required String title,
+  });
 
   @override
   State<HomePage> createState() => _HomePageState();
 }
 
+// ============================================================================
+// 🧠 HOMEPAGE STATE
+// ============================================================================
+
 class _HomePageState extends State<HomePage> {
 
-  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+  // ==========================================================
+  // 📌 SCAFFOLD KEY
+  // ==========================================================
 
-  // 🔢  Veri listeleri
+  final GlobalKey<ScaffoldState> _scaffoldKey =
+  GlobalKey<ScaffoldState>();
+
+  // ==========================================================
+  // 📚 VERİ LİSTELERİ
+  // ==========================================================
+
+  // Arama filtresi uygulanmış kelimeler
   List<Word> words = [];
+
+  // SQLite veri tabanındaki bütün kelimeler
   List<Word> allWords = [];
 
-  // 🔎  Arama & görünüm durumları
+  // ==========================================================
+  // 🔎 ARAMA VE GÖRÜNÜM DURUMLARI
+  // ==========================================================
+
   bool isSearching = false;
+
   bool isFihristMode = true;
+
   bool _suspendList = false;
-  final TextEditingController searchController = TextEditingController();
 
-  // 🔁 Arama için debounce (klavye takılmasını engeller)
-  Timer? _searchDebounce;
-
-  // ℹ️  Uygulama versiyonu
-  String appVersion = '';
-
-  // ⏳  Yükleme ekranı durumları
-  bool isLoadingJson = false;
-  double progress = 0.0;
-  String? loadingWord;
-  Duration elapsedTime = Duration.zero;
-  static const tag = 'home_page';
+  final TextEditingController searchController =
+  TextEditingController();
 
   final FocusNode _searchFocusNode = FocusNode();
+
+  // Arama debounce timer
+  Timer? _searchDebounce;
+
+  // Arama başlatma timer
+  Timer? _searchStartTimer;
+
+  // ==========================================================
+  // ℹ️ UYGULAMA BİLGİLERİ
+  // ==========================================================
+
+  String appVersion = '';
+
+  static const tag = 'home_page';
+
+  // ==========================================================
+  // ⏳ JSON YÜKLEME DURUMLARI
+  // ==========================================================
+
+  bool isLoadingJson = false;
+
+  double progress = 0.0;
+
+  String? loadingWord;
+
+  Duration elapsedTime = Duration.zero;
+
+  // ==========================================================
+  // 🚀 INIT STATE
+  // ==========================================================
 
   @override
   void initState() {
     super.initState();
 
-    /// 🔹 Download klasörü hazırlığı (1 kez)
+    // Download klasörünü hazırla
     _prepareDownloadDirectory();
 
-    /// 🔹 Cihaz bilgisi log
+    // Cihaz bilgilerini logla
     _logDeviceInfo();
 
-    /// 🔹 Uygulama versiyon bilgisi
+    // Uygulama versiyonunu al
     _getAppVersion();
 
-    /// 🔹 İlk veri yüklemesi
+    // İlk verileri yükle
     loadData();
   }
 
+  // ==========================================================
+  // 🧹 DISPOSE
+  // ==========================================================
+
   @override
   void dispose() {
-    // Debounce timer ’ı ve controller ’ı düzgün kapat
-    _searchFocusNode.dispose();
+
     _searchDebounce?.cancel();
+
+    _searchStartTimer?.cancel();
+
+    _searchFocusNode.dispose();
+
     searchController.dispose();
+
     super.dispose();
   }
 
-  /// 📌 Versiyonu al
-  void _getAppVersion() async {
+  // ==========================================================
+  // ℹ️ UYGULAMA VERSİYONUNU AL
+  // ==========================================================
+
+  Future<void> _getAppVersion() async {
     final info = await PackageInfo.fromPlatform();
-    if (!mounted) return;
-    setState(() => appVersion = 'Versiyon: ${info.version}');
-  }
-
-  /// 📌 Cihaz bilgilerini log 'a yazar
-  Future<void> _logDeviceInfo() async {
-    final plugin = DeviceInfoPlugin();
-    final android = await plugin.androidInfo;
-    log(logLine, name: tag);
-    log("📱 Cihaz: ${android.model}", name: tag);
-    log("🧩 Android Sürüm: ${android.version.release}", name: tag);
-    log("🛠 API: ${android.version.sdkInt}", name: tag);
-    log(logLine, name: tag);
-  }
-
-  /// 📌 Download dizinini kontrol eder ve gerekirse oluşturur.
-  Future<void> _prepareDownloadDirectory() async {
-    final dir = await prepareDownloadDirectory();
-
-    log(logLine, name: tag);
-    if (dir != null) {
-      log("📂 Download klasörü hazır: ${dir.path}", name: tag);
-    } else {
-      log("⚠️ Download klasörü hazırlanamadı.", name: tag);
-    }
-    log(logLine, name: tag);
-  }
-
-  /// 📌 İlk açılışta ve menüden tetiklendiğinde veri akışını başlatır.
-  Future<void> loadData() async {
-    setState(() => isLoadingJson = true);
-    await initializeAppDataFlow(context);
-    await _loadWords(); // Veritabanından kelimeleri yükle
-    if (!mounted) return;
-    setState(() => isLoadingJson = false);
-  }
-
-  /// 🔄  Kelimeleri veritabanından yeniden oku
-  Future<void> _loadWords() async {
-    allWords = await DbHelper.instance.getRecords();
-    final count = await DbHelper.instance.countRecords();
 
     if (!mounted) return;
-    setState(() => words = allWords);
 
-    // 🔥 Provider sayacı
-    Provider.of<WordCountProvider>(context, listen: false).setCount(count);
-
-    log('📦 Toplam kayıt sayısı: $count', name: tag);
-    log(logLine, name: tag);
-  }
-
-  /// 🔍  Arama filtreleme (DEBOUNCE ’LU)
-  ///
-  /// Her tuşta hemen filtre yapmak yerine 250 ms bekler.
-  /// Böylece klavye animasyonu akıcı olur, liste kasmaz.
-  void _filterWords(String query) {
-    // Boş arama → direkt tüm listeyi göster
-    if (query.trim().isEmpty) {
-      _searchDebounce?.cancel();
-      if (!mounted) return;
-      setState(() => words = allWords);
-      return;
-    }
-
-    // Önceki timer ’ı iptal et
-    if (_searchDebounce?.isActive ?? false) {
-      _searchDebounce!.cancel();
-    }
-
-    // 250 ms sonra aramayı çalıştır
-    _searchDebounce = Timer(const Duration(milliseconds: 250), () {
-      final q = query.toLowerCase();
-
-      final filtered = allWords.where((word) {
-        return word.word.toLowerCase().contains(q) ||
-            word.meaning.toLowerCase().contains(q);
-      }).toList();
-
-      if (!mounted) return;
-      setState(() => words = filtered);
+    setState(() {
+      appVersion = 'Versiyon: ${info.version}';
     });
   }
 
-  /// ❌  Aramayı temizle
-  void _clearSearch() {
-    searchController.clear();
-    _searchDebounce?.cancel();
+  // ==========================================================
+  // 📱 CİHAZ BİLGİLERİ
+  // ==========================================================
+
+  Future<void> _logDeviceInfo() async {
+
+    final plugin = DeviceInfoPlugin();
+
+    final android = await plugin.androidInfo;
+
+    log(logLine, name: tag);
+
+    log(
+      '📱 Cihaz: ${android.model}',
+      name: tag,
+    );
+
+    log(
+      '🧩 Android Sürüm: ${android.version.release}',
+      name: tag,
+    );
+
+    log(
+      '🛠 API: ${android.version.sdkInt}',
+      name: tag,
+    );
+
+    log(logLine, name: tag);
+  }
+
+  // ==========================================================
+  // 📂 DOWNLOAD DİZİNİNİ HAZIRLA
+  // ==========================================================
+
+  Future<void> _prepareDownloadDirectory() async {
+
+    final dir = await prepareDownloadDirectory();
+
+    log(logLine, name: tag);
+
+    if (dir != null) {
+      log(
+        '📂 Download klasörü hazır: ${dir.path}',
+        name: tag,
+      );
+    } else {
+      log(
+        '⚠️ Download klasörü hazırlanamadı.',
+        name: tag,
+      );
+    }
+
+    log(logLine, name: tag);
+  }
+
+  // ==========================================================
+  // 📥 İLK VERİ YÜKLEMESİ
+  // ==========================================================
+
+  Future<void> loadData() async {
+
+    if (!mounted) return;
+
     setState(() {
+      isLoadingJson = true;
+    });
+
+    try {
+
+      await initializeAppDataFlow(context);
+
+      if (!mounted) return;
+
+      await _loadWords();
+
+    } catch (e, stackTrace) {
+
+      log(
+        '🚨 Veri yükleme hatası: $e',
+        name: tag,
+        error: e,
+        stackTrace: stackTrace,
+      );
+
+    } finally {
+
+      if (mounted) {
+        setState(() {
+          isLoadingJson = false;
+        });
+      }
+    }
+  }
+
+  // ==========================================================
+  // 📚 KELİMELERİ VERİTABANINDAN OKU
+  // ==========================================================
+
+  Future<void> _loadWords() async {
+
+    final loadedWords =
+    await DbHelper.instance.getRecords();
+
+    if (!mounted) return;
+
+    // Aktif kelime kartını kapat
+    context.read<ActiveWordCardProvider>().close();
+
+    setState(() {
+
+      // Bütün SQLite kayıtları
+      allWords = loadedWords;
+
+      // Aktif arama varsa tekrar uygula
+      words = isSearching
+          ? _applySearch(searchController.text)
+          : allWords;
+    });
+
+    // Provider toplam kelime sayısını güncelle
+    context.read<WordCountProvider>().setCount(
+      allWords.length,
+    );
+
+    log(
+      '📦 Toplam kayıt sayısı: ${allWords.length}',
+      name: tag,
+    );
+
+    log(logLine, name: tag);
+  }
+
+  // ==========================================================
+  // 🔍 MERKEZİ ARAMA METODU
+  // ==========================================================
+  //
+  // Hem normal arama sırasında hem de SQLite verileri
+  // yeniden yüklendiğinde kullanılır.
+  //
+  // ==========================================================
+
+  List<Word> _applySearch(String query) {
+
+    final q = query.trim().toLowerCase();
+
+    // Arama kutusu boşsa bütün kelimeleri döndür.
+    if (q.isEmpty) {
+      return allWords;
+    }
+
+    return allWords.where((word) {
+
+      return word.word.toLowerCase().contains(q) ||
+          word.meaning.toLowerCase().contains(q);
+
+    }).toList();
+  }
+
+  // ==========================================================
+  // 🔎 DEBOUNCE DESTEKLİ ARAMA
+  // ==========================================================
+
+  void _filterWords(String query) {
+
+    // Önceki timer'ı iptal et
+    _searchDebounce?.cancel();
+
+    if (!mounted) return;
+
+    // Arama boşsa hemen bütün kelimeleri göster.
+    if (query.trim().isEmpty) {
+
+      context.read<ActiveWordCardProvider>().close();
+
+      setState(() {
+        words = allWords;
+      });
+
+      return;
+    }
+
+    // 250 ms sonra aramayı çalıştır.
+    _searchDebounce = Timer(
+      const Duration(milliseconds: 250),
+          () {
+
+        if (!mounted || !isSearching) return;
+
+        // Açık kelime kartını kapat
+        context.read<ActiveWordCardProvider>().close();
+
+        setState(() {
+          words = _applySearch(query);
+        });
+      },
+    );
+  }
+
+  // ==========================================================
+  // 🔎 ARAMAYI BAŞLAT
+  // ==========================================================
+
+  void _startSearch() {
+
+    _searchStartTimer?.cancel();
+
+    // Açık kelime kartlarını kapat
+    context.read<ActiveWordCardProvider>().close();
+
+    setState(() {
+      isSearching = true;
+      _suspendList = true;
+    });
+
+    // Klavye açılmadan önce kısa süre bekle.
+    _searchStartTimer = Timer(
+      const Duration(milliseconds: 120),
+          () {
+
+        if (!mounted || !isSearching) return;
+
+        _searchFocusNode.requestFocus();
+
+        setState(() {
+          _suspendList = false;
+        });
+      },
+    );
+  }
+
+  // ==========================================================
+  // ❌ ARAMAYI TEMİZLE
+  // ==========================================================
+
+  void _clearSearch() {
+
+    // Bekleyen arama işlemlerini iptal et.
+    _searchDebounce?.cancel();
+
+    _searchStartTimer?.cancel();
+
+    // Klavyeyi kapat.
+    _searchFocusNode.unfocus();
+
+    // Arama kutusunu temizle.
+    searchController.clear();
+
+    // Aktif kelime kartını kapat.
+    context.read<ActiveWordCardProvider>().close();
+
+    setState(() {
+
       isSearching = false;
+
+      _suspendList = false;
+
+      // Arama filtresini kaldır.
       words = allWords;
     });
   }
 
-  // 🖼️  UI
+  // ==========================================================
+  // 🏗 ANA ARAYÜZ
+  // ==========================================================
+
   @override
   Widget build(BuildContext context) {
+
     return Stack(
       children: [
+
         SafeArea(
+
           child: Scaffold(
+
             key: _scaffoldKey,
 
-            onDrawerChanged: (isOpen) {
-              if (isOpen) {
-                // 🔥 Drawer AÇILDI → açık kartları kapat
-                Provider.of<ActiveWordCardProvider>(
-                  context,
-                  listen: false,
-                ).close();
+            // ==================================================
+            // 📂 DRAWER DURUMU
+            // ==================================================
 
-                // 🔍 Arama açıksa onu da kapat
+            onDrawerChanged: (isOpen) {
+
+              if (isOpen) {
+
+                // Açık kelime kartlarını kapat.
+                context
+                    .read<ActiveWordCardProvider>()
+                    .close();
+
+                // Arama açıksa kapat.
                 if (isSearching) {
                   _clearSearch();
                 }
               }
             },
 
-            // 📜 AppBar
+            // ==================================================
+            // 📜 APPBAR
+            // ==================================================
+
             appBar: PreferredSize(
-              preferredSize: const Size.fromHeight(64),
+
+              preferredSize:
+              const Size.fromHeight(64),
+
               child: CustomAppBar(
+
                 isSearching: isSearching,
+
                 searchController: searchController,
+
                 searchFocusNode: _searchFocusNode,
+
                 onSearchChanged: _filterWords,
+
                 onClearSearch: _clearSearch,
-                onStartSearch: () {
-                  setState(() {
-                    _suspendList = true;
-                    isSearching = true;
-                  });
 
-                  // 🔥 klavye UI sakinleşince gelsin
-                  Future.delayed(const Duration(milliseconds: 120), () {
-                    if (!mounted) return;
-                    _searchFocusNode.requestFocus();
-
-                    // listeyi geri aç
-                    setState(() {
-                      _suspendList = false;
-                    });
-                  });
-                },
+                onStartSearch: _startSearch,
 
                 itemCount: words.length,
+
                 onDrawerPressed: () {
+
                   if (isSearching) {
-                    _clearSearch(); // 🔥 ARAMA KAPANIR
+                    _clearSearch();
                   }
-                  _scaffoldKey.currentState?.openDrawer(); // 🔥 DRAWER AÇILIR
+
+                  _scaffoldKey
+                      .currentState
+                      ?.openDrawer();
                 },
               ),
             ),
 
-            /// 📁 Drawer
+            // ==================================================
+            // 📁 CUSTOM DRAWER
+            // ==================================================
+
             drawer: CustomDrawer(
+
               onDatabaseUpdated: _loadWords,
+
               appVersion: appVersion,
+
               isFihristMode: isFihristMode,
+
               onToggleViewMode: () {
-                setState(() => isFihristMode = !isFihristMode);
+
+                setState(() {
+                  isFihristMode = !isFihristMode;
+                });
               },
+
               onCloseSearch: _clearSearch,
-              //  ⬇️  Yeni imzalı geri-çağrı
-              onLoadJsonData:
-                  ({
-                required BuildContext
-                ctx, // Drawer ’dan gelir, kullanmıyoruz
+
+              // 📌 JSON veri yükleme
+
+              onLoadJsonData: ({
+                required BuildContext ctx,
                 required void Function(
                     bool loading,
                     double prog,
                     String? currentWord,
                     Duration elapsedTime,
-                    )
-                onStatus,
+                    ) onStatus,
               }) async {
-                onStatus(true, 0, 'Veriler hazırlanıyor...', Duration.zero);
+
+                onStatus(
+                  true,
+                  0,
+                  'Veriler hazırlanıyor...',
+                  Duration.zero,
+                );
+
                 await initializeAppDataFlow(context);
+
+                if (!mounted) return;
+
                 await _loadWords();
-                onStatus(false, 1, 'Tamamlandı', Duration.zero);
+
+                onStatus(
+                  false,
+                  1,
+                  'Tamamlandı',
+                  Duration.zero,
+                );
               },
             ),
 
-            /// 📄  Liste gövdesi
-            /// Bir süre ikinci seçenek iptal
-            // body: isFihristMode
-            //     ? AlphabetWordList(words: words, onUpdated: _loadWords)
-            //     : WordList(words: words, onUpdated: _loadWords),
+            // ==================================================
+            // 📚 ANA LİSTE GÖVDESİ
+            // ==================================================
+            //
+            // Visibility kullanarak ItemList State nesnesinin
+            // korunmasını sağlıyoruz.
+            //
+            // Böylece arama başladığında seçili tarih filtresi
+            // sıfırlanmaz.
+            //
+            // ==================================================
 
-            /// Geçici olarak sadece alfabetik liste olsun
-            body: _suspendList
-                ? const SizedBox.shrink() // 👈 klavye açılırken liste çizilmez
-                : ItemList(words: words, onUpdated: _loadWords),
+            body: Visibility(
 
-            // ➕  FAB
+              visible: !_suspendList,
+
+              maintainState: true,
+
+              child: ItemList(
+
+                // Arama sonuçları
+                words: words,
+
+                // Tarih istatistikleri için tüm kelimeler
+                allWords: allWords,
+
+                // Veri tabanı güncelleme
+                onUpdated: _loadWords,
+              ),
+            ),
+
+            // ==================================================
+            // ➕ FLOATING ACTION BUTTON
+            // ==================================================
+
             floatingActionButton: CustomFAB(
+
               refreshWords: _loadWords,
+
               clearSearch: _clearSearch,
             ),
           ),

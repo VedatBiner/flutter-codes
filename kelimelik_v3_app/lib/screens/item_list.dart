@@ -1,34 +1,61 @@
 // 📃 <----- item_list.dart ----->
 //
-// Kelimeleri Türk alfabesine göre gruplandırır.
+// ============================================================================
+// 📚 ItemList – Alfabetik Kelime Listesi
+// ============================================================================
+//
+// Kelimeleri Türk alfabesine ve eklenme tarihine göre gruplandırır.
 //
 // Özellikler:
+//
 // - Accordion harf çerçeveleri
 // - Aynı anda yalnızca bir açık harf
 // - Gerçek SQLite kelimeleri
 // - Mevcut WordCard desteği
 // - Düzenleme ve silme işlemleri
 // - Provider ile aktif kart kontrolü
+// - Tarih bazlı filtreleme
+// - Otomatik kelime istatistikleri
+// - Netflix Watchlist tarzı filtre butonları
+// - Sabit filtre alanı
 //
+// ============================================================================
+
 
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-// 📌 Yardımcı yüklemeler
-
+// 📌 Modeller
 import '../models/item_model.dart';
+import '../models/word_filter_options.dart';
+
+// 📌 Provider
 import '../providers/active_word_card_provider.dart';
+
+// 📌 Yardımcı işlemler
+import '../utils/word_date_helper.dart';
+
+// 📌 Widget 'lar
 import '../widgets/item_actions.dart';
 import '../widgets/item_card.dart';
 import '../widgets/letter_expansion_card.dart';
+import '../widgets/word_filter_chips.dart';
 
 class ItemList extends StatefulWidget {
+
+  // Arama uygulanmış kelime listesi
   final List<Word> words;
+
+  // İstatistikler için bütün kelimeler
+  final List<Word>? allWords;
+
+  // Veri tabanı güncelleme callback
   final VoidCallback onUpdated;
 
   const ItemList({
     super.key,
     required this.words,
+    this.allWords,
     required this.onUpdated,
   });
 
@@ -59,16 +86,106 @@ class _ItemListState extends State<ItemList>
   ];
 
   // ==========================================================
-  // AÇIK OLAN HARF
+  // 📌 AÇIK OLAN HARF
   // ==========================================================
 
   String? expandedLetter;
 
   // ==========================================================
-  // KELİMENİN İLK HARFİNİ AL
+  // 📅 AKTİF TARİH FİLTRESİ
+  // ==========================================================
+
+  WordFilterOption _selectedFilter = WordFilterOption.all;
+
+  // ==========================================================
+  // 📊 TARİH BAZLI KELİME SAYAÇLARI
+  // ==========================================================
+
+  Map<WordFilterOption, int> _filterCounts = {};
+
+  // Tarih filtresi uygulanmış kelimeler
+
+  List<Word> _filteredWords = [];
+
+  // ==========================================================
+  // 🚀 BAŞLANGIÇ
+  // ==========================================================
+
+  @override
+  void initState() {
+    super.initState();
+
+    // İlk istatistikleri ve filtrelenmiş listeyi oluştur.
+    _refreshStatistics();
+  }
+
+  // ==========================================================
+  // 🔄 WIDGET VERİLERİ GÜNCELLENDİĞİNDE
+  // ==========================================================
+
+  @override
+  void didUpdateWidget(covariant ItemList oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    // Kelime ekleme, silme, düzenleme veya arama
+    // sonrasında liste değişirse istatistikleri güncelle.
+
+    if (!identical(oldWidget.words, widget.words) ||
+        !identical(oldWidget.allWords, widget.allWords)) {
+
+      _refreshStatistics();
+    }
+  }
+
+  // ==========================================================
+  // 📊 İSTATİSTİKLERİ YENİLE
+  // ==========================================================
+
+  void _refreshStatistics() {
+
+    // Bütün kelimeler üzerinden dönem sayılarını hesapla.
+    _filterCounts = WordDateHelper.calculateCounts(
+      widget.allWords ?? widget.words,
+    );
+
+    // Mevcut filtreyi yeniden uygula.
+    _filteredWords = WordDateHelper.filterWords(
+      widget.words,
+      _selectedFilter,
+    );
+  }
+
+  // ==========================================================
+  // 📅 TARİH FİLTRESİNİ DEĞİŞTİR
+  // ==========================================================
+
+  void _selectFilter(WordFilterOption option) {
+
+    // Aynı filtre tekrar seçildiyse işlem yapma.
+    if (_selectedFilter == option) return;
+
+    // Açık kelime kartını kapat.
+    context.read<ActiveWordCardProvider>().close();
+
+    setState(() {
+
+      // Aktif filtreyi güncelle.
+      _selectedFilter = option;
+
+      // Açık harf çerçevesini kapat.
+      expandedLetter = null;
+
+      // Kelimeleri yeniden filtrele.
+      _refreshStatistics();
+    });
+  }
+
+  // ==========================================================
+  // 🔤 KELİMENİN İLK HARFİNİ AL
   // ==========================================================
 
   String getFirstLetter(String word) {
+
     final value = word.trim();
 
     if (value.isEmpty) {
@@ -79,15 +196,13 @@ class _ItemListState extends State<ItemList>
 
     // Türkçe i / İ kontrolü
 
-    if (firstLetter == 'i' ||
-        firstLetter == 'İ') {
+    if (firstLetter == 'i' || firstLetter == 'İ') {
       return 'İ';
     }
 
     // Türkçe ı / I kontrolü
 
-    if (firstLetter == 'ı' ||
-        firstLetter == 'I') {
+    if (firstLetter == 'ı' || firstLetter == 'I') {
       return 'I';
     }
 
@@ -101,14 +216,17 @@ class _ItemListState extends State<ItemList>
   }
 
   // ==========================================================
-  // KELİMELERİ HARFLERE GÖRE GRUPLANDIR
+  // 📚 KELİMELERİ HARFLERE GÖRE GRUPLANDIR
   // ==========================================================
 
   Map<String, List<Word>> groupWords() {
 
     final Map<String, List<Word>> groupedWords = {};
 
-    for (final word in widget.words) {
+    // Artık bütün kelimeler yerine tarih filtresi
+    // uygulanmış kelimeler gruplandırılıyor.
+
+    for (final word in _filteredWords) {
 
       final letter = getFirstLetter(word.word);
 
@@ -121,13 +239,12 @@ class _ItemListState extends State<ItemList>
   }
 
   // ==========================================================
-  // HARF AÇMA / KAPATMA
+  // 📌 HARF AÇMA / KAPATMA
   // ==========================================================
 
   void toggleLetter(String letter) {
 
-    // Açık kelime kartını kapat
-
+    // Açık kelime kartını kapat.
     context.read<ActiveWordCardProvider>().close();
 
     setState(() {
@@ -138,7 +255,7 @@ class _ItemListState extends State<ItemList>
   }
 
   // ==========================================================
-  // GERÇEK KELİME KARTLARI
+  // 📃 GERÇEK KELİME KARTLARI
   // ==========================================================
 
   Widget buildWordCards(List<Word> words) {
@@ -147,16 +264,20 @@ class _ItemListState extends State<ItemList>
       children: words.map((word) {
 
         return Selector<ActiveWordCardProvider, bool>(
+
           key: ValueKey(word.id ?? word.word),
 
           selector: (_, provider) =>
-          provider.activeIndex == word.id,
+          word.id != null &&
+              provider.activeIndex == word.id,
 
           builder: (context, isSelected, _) {
 
             return WordCard(
+
               word: word,
-              isSelected: word.id != null && isSelected,
+
+              isSelected: isSelected,
 
               // Normal tıklama
 
@@ -182,35 +303,41 @@ class _ItemListState extends State<ItemList>
                 }
               },
 
-              // Kelime düzenleme
+              // ==================================================
+              // ✏️ KELİME DÜZENLE
+              // ==================================================
 
               onEdit: () => editWord(
-                context: context,
+                context: this.context,
                 word: word,
 
                 onUpdated: () {
-                  if (mounted) {
-                    this.context
-                        .read<ActiveWordCardProvider>()
-                        .close();
-                  }
+
+                  if (!mounted) return;
+
+                  this.context
+                      .read<ActiveWordCardProvider>()
+                      .close();
 
                   widget.onUpdated();
                 },
               ),
 
-              // Kelime silme
+              // ==================================================
+              // 🗑 KELİME SİL
+              // ==================================================
 
               onDelete: () => confirmDelete(
-                context: context,
+                context: this.context,
                 word: word,
 
                 onDeleted: () {
-                  if (mounted) {
-                    this.context
-                        .read<ActiveWordCardProvider>()
-                        .close();
-                  }
+
+                  if (!mounted) return;
+
+                  this.context
+                      .read<ActiveWordCardProvider>()
+                      .close();
 
                   widget.onUpdated();
                 },
@@ -223,19 +350,49 @@ class _ItemListState extends State<ItemList>
   }
 
   // ==========================================================
-  // ANA ARAYÜZ
+  // 🔘 TARİH FİLTRE BUTONLARI
   // ==========================================================
 
-  @override
-  Widget build(BuildContext context) {
-    super.build(context);
+  Widget _buildFilterChips() {
+
+    return WordFilterChips(
+
+      filter: _selectedFilter,
+
+      counts: _filterCounts,
+
+      onSelected: _selectFilter,
+    );
+  }
+
+  // ==========================================================
+  // 📭 BOŞ LİSTE MESAJI
+  // ==========================================================
+
+  Widget _buildEmptyList() {
+
+    return Center(
+      child: Text(
+
+        _selectedFilter == WordFilterOption.all
+            ? 'Kelime bulunamadı.'
+            : 'Bu tarih aralığında kelime bulunamadı.',
+
+        textAlign: TextAlign.center,
+      ),
+    );
+  }
+
+  // ==========================================================
+  // 📚 ALFABETİK KELİME LİSTESİ
+  // ==========================================================
+
+  Widget _buildAlphabeticalList() {
 
     // Kelime bulunmuyorsa
 
-    if (widget.words.isEmpty) {
-      return const Center(
-        child: Text('Kelime bulunamadı.'),
-      );
+    if (_filteredWords.isEmpty) {
+      return _buildEmptyList();
     }
 
     // Kelimeleri gruplandır
@@ -245,10 +402,13 @@ class _ItemListState extends State<ItemList>
     // Sadece kelime bulunan harfleri göster
 
     final letters = turkishAlphabet.where((letter) {
+
       return groupedWords.containsKey(letter);
+
     }).toList();
 
     return GestureDetector(
+
       behavior: HitTestBehavior.translucent,
 
       onTap: () {
@@ -258,7 +418,10 @@ class _ItemListState extends State<ItemList>
       },
 
       child: ListView.builder(
-        key: const PageStorageKey('accordion_word_list'),
+
+        key: ValueKey(
+          'accordion_word_list_${_selectedFilter.name}',
+        ),
 
         padding: const EdgeInsets.fromLTRB(
           12, 12, 12, 90,
@@ -276,6 +439,7 @@ class _ItemListState extends State<ItemList>
               expandedLetter == letter;
 
           return LetterExpansionCard(
+
             key: ValueKey(letter),
 
             letter: letter,
@@ -287,12 +451,42 @@ class _ItemListState extends State<ItemList>
             onTap: () => toggleLetter(letter),
 
             // 📌 Gerçek kelime kartlarını gönder
+
             content: isExpanded
                 ? buildWordCards(letterWords)
                 : null,
           );
         },
       ),
+    );
+  }
+
+  // ==========================================================
+  // 🏗 ANA ARAYÜZ
+  // ==========================================================
+
+  @override
+  Widget build(BuildContext context) {
+
+    super.build(context);
+
+    return Column(
+      children: [
+
+        // ======================================================
+        // 🔘 SABİT TARİH FİLTRE BUTONLARI
+        // ======================================================
+
+        _buildFilterChips(),
+
+        // ======================================================
+        // 📚 KAYDIRILABİLİR ALFABETİK KELİME LİSTESİ
+        // ======================================================
+
+        Expanded(
+          child: _buildAlphabeticalList(),
+        ),
+      ],
     );
   }
 }

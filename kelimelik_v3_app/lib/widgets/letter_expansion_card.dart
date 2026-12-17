@@ -49,12 +49,24 @@ class LetterExpansionCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 14),
 
       // ==================================================
-      // ÇERÇEVE TASARIMI
+      // 📌 GÖLGELİ MAVİ ÇERÇEVE TASARIMI
       // ==================================================
       decoration: BoxDecoration(
         color: drawerColor,
         borderRadius: BorderRadius.circular(14),
+
+        // 📌 Çerçeve
         border: Border.all(color: drawerColor, width: 2.0),
+
+        // 📌 Koyu renkli çerçeve gölgesi
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.50),
+            spreadRadius: 1,
+            blurRadius: 6,
+            offset: const Offset(2, 4),
+          ),
+        ],
       ),
 
       child: Column(
@@ -97,6 +109,10 @@ class LetterExpansionCard extends StatelessWidget {
     );
   }
 
+  // ==========================================================
+  // 🟢 GÖLGELİ YUVARLAK HARF KUTUSU
+  // ==========================================================
+
   Container buildContainer() {
     return Container(
       width: 48,
@@ -106,6 +122,16 @@ class LetterExpansionCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: letterCircleColor,
         shape: BoxShape.circle,
+
+        // 📌 Koyu renkli gölge
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.65),
+            spreadRadius: 1,
+            blurRadius: 6,
+            offset: const Offset(2, 4),
+          ),
+        ],
       ),
 
       child: Text(letter, style: letterText),
@@ -150,26 +176,23 @@ class LetterExpansionCard extends StatelessWidget {
 
       child: isExpanded
           ? Column(
-        children: [
-          // Ayırıcı çizgi
-          Divider(
-            height: 1,
-            thickness: 1,
-            indent: 16,
-            endIndent: 16,
-            color: menuColor,
-          ),
+              children: [
+                // Ayırıcı çizgi
+                Divider(
+                  height: 1,
+                  thickness: 1,
+                  indent: 16,
+                  endIndent: 16,
+                  color: menuColor,
+                ),
 
-          // 📌 Gerçek WordCard listesi
-          ?content,
+                // 📌 Gerçek WordCard listesi
+                ?content,
 
-          const SizedBox(height: 8),
-        ],
-      )
-          : const SizedBox(
-        width: double.infinity,
-        height: 0,
-      ),
+                const SizedBox(height: 8),
+              ],
+            )
+          : const SizedBox(width: double.infinity, height: 0),
     );
   }
 

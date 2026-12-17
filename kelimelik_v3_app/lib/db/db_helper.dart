@@ -162,11 +162,24 @@ class DbHelper {
     return await db.insert(sqlTableName, map);
   }
 
+  // --------------------------------------------------------------------------
+// ✏️ KELİME GÜNCELLEME
+// --------------------------------------------------------------------------
+// Kelime ve anlam güncellenir.
+// İlk eklenme tarihi korunur.
+// --------------------------------------------------------------------------
+
   Future<int> updateRecord(Word word) async {
     final db = await instance.database;
+
+    final map = word.toMap();
+
+    // 📌 İlk eklenme tarihini değiştirme
+    map.remove('created_at');
+
     return await db.update(
       sqlTableName,
-      word.toMap(),
+      map,
       where: 'id = ?',
       whereArgs: [word.id],
     );
