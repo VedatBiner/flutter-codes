@@ -61,5 +61,6 @@ Kelimelik Uygulaması arayüz değişikliği
 57. `csv_helper.dart` ve `share_helper.dart` dosyası güncellendi. - 14.12.2026
 58. `custom_drawer.dart`, `color_constants.dart` ve `text_constants.dart` dosyası güncellendi. - 14.12.2026
 59. `letter_expansion_card.dart` ve `letter_expansion_card.dart` dosyaları güncellendi. - 15.12.2026
-60. 
+60. `driver_share_tile.dart` dosyası güncellendi. - 17.12.2026
+61. 
 
