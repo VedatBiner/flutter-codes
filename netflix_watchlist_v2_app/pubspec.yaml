@@ -2,7 +2,7 @@ name: netflix_watchlist_v2_app
 description: "Netflix watch list App v2"
 publish_to: 'none'
 
-version: 2.7.0+1
+version: 3.0.1+1
 
 environment:
   sdk: ">=3.10.0 <4.0.0"
@@ -11,55 +11,76 @@ dependencies:
   flutter:
     sdk: flutter
 
-  get:                             # GetX state management
+  # ============================================================
+  # 🧠 State Management
+  # ============================================================
+  provider:                        # ChangeNotifier tabanlı state management
+
+  # ============================================================
+  # 🎨 UI / Material / Cupertino
+  # ============================================================
+  material_ui: any                 # Material UI bileşenleri
+  cupertino_ui: any                # Cupertino UI bileşenleri
   cupertino_icons:                 # iOS stilinde ikonlar
-
-  csv: ^8.0.0                      # CSV dosyalarını okuma/yazma
-
-  http:                            # HTTP istekleri (GET/POST)
-  fl_chart:                        # Grafik ve şema oluşturma
   elegant_notification:            # Başarılı/hata bildirimleri
 
-  # -----------------------------
-  # İhracat / Paylaşım / Excel
-  # -----------------------------
+  # ============================================================
+  # 📊 Veri İşleme / Grafik
+  # ============================================================
+  csv: ^8.0.0                      # CSV dosyalarını okuma/yazma
+  http:                            # HTTP istekleri (GET/POST)
+  fl_chart:                        # Grafik ve şema oluşturma
+
+  # ============================================================
+  # 📤 İhracat / Paylaşım / Excel
+  # ============================================================
   syncfusion_flutter_xlsio:        # XLSX üretimi (hücre biçimlendirme, AutoFilter, auto-fit)
   share_plus:                      # Metin/dosya/link paylaşımı (sistem paylaşım menüsü)
 
-  # -----------------------------
-  # Uygulama bilgisi
-  # -----------------------------
+  # ============================================================
+  # 📱 Uygulama / Cihaz Bilgileri
+  # ===========================================================-
   package_info_plus:               # Uygulama sürümü, build numarası, paket adı
   device_info_plus:                # Cihaz modeli, Android/iOS sürümü
 
-  # -----------------------------
-  # İzinler
-  # -----------------------------
+  # ============================================================
+  # 🔐 İzinler
+  # ============================================================
   permission_handler:              # Çalışma zamanı izinleri (Android/iOS)
 
-  # -----------------------------
-  # Veritabanı / Depolama
-  # -----------------------------
+  # ============================================================
+  # 📁 Veritabanı / Dosya / Depolama
+  # ============================================================
   path_provider:                   # Belgeler/Geçici/İndirilenler dizinleri (platforma özel)
   path:                            # Dosya yolu işlemleri (join/dirname/extension)
 
-  material_ui: any
-  cupertino_ui: any
+# ==============================================================
+# 🧪 Geliştirme Bağımlılıkları
+# ==============================================================
 dev_dependencies:
   flutter_test:
     sdk: flutter
 
   flutter_lints: ^6.0.0
 
+# ==============================================================
+# 🐦 Flutter Yapılandırması
+# ==============================================================
 flutter:
 
   uses-material-design: true
 
+    # ------------------------------------------------------------
+  # 📂 Assets
+  # ------------------------------------------------------------
   assets:
     - assets/database/NetflixFilmHistory-ENG.csv
     - assets/database/NetflixFilmHistory-TR.csv
     - assets/images/
 
+  # ------------------------------------------------------------
+  # 🔤 Fonts
+  # ------------------------------------------------------------
   fonts:
     - family: Oswald
       fonts:

@@ -19,7 +19,7 @@
 // Film UI mantığını CustomBody / MovieSection’dan ayırarak modüler yapı sağlamak.
 // ============================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../constants/color_constants.dart';
 import '../../models/netflix_item.dart';

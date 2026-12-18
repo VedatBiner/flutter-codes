@@ -48,7 +48,7 @@
 //
 // ============================================================================
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../models/filter_option.dart';
 import '../models/netflix_item.dart';

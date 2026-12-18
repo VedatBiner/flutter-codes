@@ -26,7 +26,7 @@
 // onMovieTap: Film satırına dokunulduğunda OMDb lazy-load başlatmak için
 // üst katmana sinyal taşır (MovieTile içinden çağrılır).
 // ============================================================================
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../models/netflix_item.dart';
 import 'movie_tile.dart';

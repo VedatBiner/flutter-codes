@@ -24,7 +24,7 @@
 // ============================================================================
 
 import 'dart:developer';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../constants/color_constants.dart';
 import '../../models/series_models.dart';

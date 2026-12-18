@@ -18,7 +18,7 @@
 //    SeriesTile içinde çözülür. Bu dosya sadece “section layout” sorumludur.
 //
 // ============================================================================
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../models/series_models.dart';
 import 'series_tile.dart';

@@ -136,6 +136,18 @@ Netflix 'de izlediğimiz filmler ve dizileri listeleyen sıralayan bir uygulama
 127. `setting.gradle.kts` dosyası değiştirildi. - 27.11.2026
 128. `gradle-wrapper.properties` içinde `distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.2-bin.zip` değişikliği yapıldı. - 29.11.2026
 129. Uygulamada güncelleme ile çıkan hatalar sonucunda tüm kodlarda bulunan `import package:material_ui/material_ui.dart;` satırları `import package:flutter/material.dart;`olarak değiştirildi. Bu geçici bir çözüm. - 29.11.2026
+130. `Getx` yerine `provider`kullanımına geçiliyor. - 18.12.2026
+131. `provider` paketi yüklendi. - 18.12.2026
+132. `providers` dizini açılıp, `theme_provider.dart` dosyası oluşturuldu. - 18.12.2026
+133. `pubspec.yaml` dosyası düzenlendi. - 18.12.2026
+134. `main.dart` ve `theme.dart` dosyaları güncellendi. - 18.12.2026
+135. `home_page.dart` ve `custom_app_bar.dart` dosyası güncellendi. - 18.12.2026
+136. `theme_controller.dart` dosyası silindi. - 18.12.2026
+137. `getX` paketi kaldırıldı. - 18.12.2026
+138. `share_helper.dart` dosyası güncellendi. - 18.12.2026
+139. `download_helper.dart` dosyası silindi. - 18.12.2026
+140. `distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.4-bin.zip` güncellemesi yapıldı. - 18.12.2026
+141. 
 
 
 
