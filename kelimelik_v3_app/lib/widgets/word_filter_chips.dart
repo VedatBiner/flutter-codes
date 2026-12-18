@@ -17,6 +17,7 @@ import 'package:material_ui/material_ui.dart';
 
 // 📌 Yardımcı yüklemeler
 import '../constants/color_constants.dart';
+import '../constants/text_constants.dart';
 import '../models/word_filter_options.dart';
 
 class WordFilterChips extends StatelessWidget {
@@ -56,8 +57,10 @@ class WordFilterChips extends StatelessWidget {
         // Seçili yazı stili
         secondaryLabelStyle: TextStyle(fontFamily: 'Oswald', color: menuColor),
 
-        // Oval buton görünümü
-        shape: const StadiumBorder(),
+        // 📌 Buton köşe yuvarlaklığı
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12.0),
+        ),
 
         // Varsayılan tik işaretini kaldır
         showCheckmark: false,
@@ -76,7 +79,7 @@ class WordFilterChips extends StatelessWidget {
           child: Row(
             children: WordFilterOption.values.map((option) {
               return Padding(
-                padding: const EdgeInsets.only(right: 6),
+                padding: const EdgeInsets.only(right: 8),
 
                 child: _filterChip(option),
               );
@@ -127,34 +130,28 @@ class WordFilterChips extends StatelessWidget {
       showCheckmark: false,
 
       // 📌 Buton iç boşlukları
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
 
-      labelPadding: const EdgeInsets.symmetric(horizontal: 6, vertical: 0),
+      labelPadding: const EdgeInsets.symmetric(horizontal: 4, vertical: 0),
+
+      // 📌 Kompakt buton görünümü
+      visualDensity: const VisualDensity(
+        horizontal: -2,
+        vertical: -2,
+      ),
+
+// 📌 Minimum dokunma alanını küçült
+      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
 
       // 📌 Buton içeriği
       label: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           // Filtre başlığı
-          Text(
-            option.label,
-            style: TextStyle(
-              fontFamily: 'Oswald',
-              fontSize: 14,
-              color: menuColor,
-            ),
-          ),
+          Text(option.label, style: wordStatButtonText),
 
           // Kelime sayısı
-          Text(
-            '$count',
-            style: TextStyle(
-              fontFamily: 'Oswald',
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: menuColor,
-            ),
-          ),
+          Text('$count', style: wordCountButtonText),
         ],
       ),
     );

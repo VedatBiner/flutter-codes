@@ -1,42 +1,36 @@
-
-// 📃 <----- lib/models/word_filter_option.dart ----->
+// 📃 <----- word_filter_option.dart ----->
 //
-// ============================================================================
-// 📅 WordFilterOption – Tarih Bazlı Kelime Filtreleri
-// ============================================================================
+// Tarih bazlı kelime filtreleri
 //
-// Kelimelerin veri tabanına eklenme tarihine göre filtrelenmesini sağlar.
+// - Tümü
+// - Son 12 Ay
+// - Son 6 Ay
+// - Son 3 Ay
+// - Son 1 Ay
+// - Son 1 Hafta
 //
-// Filtre seçenekleri:
-//
-// • Tümü
-// • Son 6 Ay
-// • Son 3 Ay
-// • Son 1 Ay
-// • Son 1 Hafta
-// • Son 1 Gün
-//
-// ============================================================================
 
 enum WordFilterOption {
   all,
+  lastTwelveMonths,
   lastSixMonths,
   lastThreeMonths,
   lastMonth,
   lastWeek,
-  lastDay,
 }
 
 // ============================================================================
-// 📌 Filtre başlıkları
+// 📌 Filtre başlıkları ve açıklamaları
 // ============================================================================
 
 extension WordFilterOptionExtension on WordFilterOption {
-
   String get label {
     switch (this) {
       case WordFilterOption.all:
         return 'Tümü';
+
+      case WordFilterOption.lastTwelveMonths:
+        return '12 Ay';
 
       case WordFilterOption.lastSixMonths:
         return '6 Ay';
@@ -48,10 +42,7 @@ extension WordFilterOptionExtension on WordFilterOption {
         return '1 Ay';
 
       case WordFilterOption.lastWeek:
-        return '1 Hft.';
-
-      case WordFilterOption.lastDay:
-        return '1 Gün';
+        return '1 Hafta';
     }
   }
 
@@ -64,6 +55,9 @@ extension WordFilterOptionExtension on WordFilterOption {
       case WordFilterOption.all:
         return 'Tüm kelimeler';
 
+      case WordFilterOption.lastTwelveMonths:
+        return 'Son 12 ayda eklenen kelimeler';
+
       case WordFilterOption.lastSixMonths:
         return 'Son 6 ayda eklenen kelimeler';
 
@@ -75,9 +69,6 @@ extension WordFilterOptionExtension on WordFilterOption {
 
       case WordFilterOption.lastWeek:
         return 'Son 1 haftada eklenen kelimeler';
-
-      case WordFilterOption.lastDay:
-        return 'Bugün eklenen kelimeler';
     }
   }
 }

@@ -40,6 +40,7 @@ class CustomDrawer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Drawer(
+      width: 260,
       child: Material(
         color: drawerColor,
         child: ListView(

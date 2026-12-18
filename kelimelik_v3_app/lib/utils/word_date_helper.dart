@@ -133,8 +133,8 @@ class WordDateHelper {
   }
 
   // ==========================================================================
-  // 📅 FİLTRE BAŞLANGIÇ TARİHİ
-  // ==========================================================================
+// 📅 FİLTRE BAŞLANGIÇ TARİHİ
+// ==========================================================================
 
   static DateTime? getStartDate(
       WordFilterOption filter, {
@@ -152,6 +152,9 @@ class WordDateHelper {
       case WordFilterOption.all:
         return null;
 
+      case WordFilterOption.lastTwelveMonths:
+        return subtractMonths(today, 12);
+
       case WordFilterOption.lastSixMonths:
         return subtractMonths(today, 6);
 
@@ -167,9 +170,6 @@ class WordDateHelper {
           today.month,
           today.day - 6,
         );
-
-      case WordFilterOption.lastDay:
-        return today;
     }
   }
 

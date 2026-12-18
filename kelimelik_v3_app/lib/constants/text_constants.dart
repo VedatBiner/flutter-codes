@@ -159,3 +159,17 @@ var wordCountSubtitleText = const TextStyle(
   color: Colors.white54,
   fontSize: 16,
 );
+
+/// 📌Word Stat Button text stili
+var wordStatButtonText = TextStyle(
+  fontFamily: 'Oswald',
+  fontSize: 10,
+  color: menuColor,
+);
+
+/// 📌 Word Count Button text stili
+var wordCountButtonText = TextStyle(
+  fontFamily: 'Oswald',
+  fontSize: 12,
+  color: menuColor,
+);
