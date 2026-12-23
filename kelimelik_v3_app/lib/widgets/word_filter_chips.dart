@@ -59,7 +59,9 @@ class WordFilterChips extends StatelessWidget {
         secondaryLabelStyle: TextStyle(fontFamily: 'Oswald', color: menuColor),
 
         // 📌 Buton köşe yuvarlaklığı
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(commonBorderRadius)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(commonBorderRadius),
+        ),
 
         // Varsayılan tik işaretini kaldır
         showCheckmark: false,
@@ -70,15 +72,16 @@ class WordFilterChips extends StatelessWidget {
 
       child: Padding(
         padding: const EdgeInsets.fromLTRB(
-          8,  // Sol
+          8, // Sol
           10, // Üst
-          8,  // Sağ
-          4,  // Alt
+          8, // Sağ
+          4, // Alt
         ),
 
         // 📌 Dar ekranlarda yatay kaydırma
         child: SingleChildScrollView(
           scrollDirection: Axis.horizontal,
+          clipBehavior: Clip.none,
 
           child: Row(
             children: WordFilterOption.values.map((option) {
@@ -94,67 +97,73 @@ class WordFilterChips extends StatelessWidget {
   }
 
   // ==========================================================================
-  // 🔘 GÖLGELİ OVAL FİLTRE BUTONU
+  // 🔘 GÖLGELİ FİLTRE BUTONU
   // ==========================================================================
 
   Widget _filterChip(WordFilterOption option) {
     final selected = filter == option;
     final count = counts[option] ?? 0;
 
-    return ChoiceChip(
-      selected: selected,
-      onSelected: (_) => onSelected(option),
-
-      // 📌 Oval buton tasarımı
-      shape: RoundedRectangleBorder(
+    return Container(
+      decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(commonBorderRadius),
+
+        // 📌 Accordion ile aynı gölge
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.50),
+            spreadRadius: 1,
+            blurRadius: 6,
+            offset: const Offset(2, 4),
+          ),
+        ],
       ),
 
-      // 📌 Buton renkleri
-      backgroundColor: drawerColor,
-      selectedColor: letterCircleColor,
+      child: ChoiceChip(
+        selected: selected,
+        onSelected: (_) => onSelected(option),
 
-      // ======================================================
-      // 📌 DİNAMİK GÖLGE AYARLARI
-      // ======================================================
+        // 📌 Buton köşe yuvarlaklığı
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(commonBorderRadius),
+        ),
 
-      // 📌 Tüm butonlarda eşit gölge yüksekliği
-      elevation: 6.0,
+        // 📌 Buton renkleri
+        backgroundColor: drawerColor,
+        selectedColor: letterCircleColor,
 
-// 📌 Accordion ile aynı gölge tonu
-      shadowColor: Colors.black.withValues(alpha: 0.50),
+        // 📌 ChoiceChip varsayılan gölgelerini kapat
+        elevation: 0,
+        pressElevation: 0,
+        shadowColor: Colors.transparent,
+        selectedShadowColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
 
-// 📌 Seçili butonun gölge tonu
-      selectedShadowColor: Colors.black.withValues(alpha: 0.50),
+        // 📌 Çerçeve ve tik işareti
+        side: BorderSide.none,
+        showCheckmark: false,
 
-// 📌 Yüzey renk değişimini engelle
-      surfaceTintColor: Colors.transparent,
+        // 📌 Buton iç boşlukları
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
 
-      // 📌 Çerçeve ve tik işareti
-      side: BorderSide.none,
-      showCheckmark: false,
+        labelPadding: const EdgeInsets.symmetric(horizontal: 3, vertical: 0),
 
-      // 📌 Buton iç boşlukları
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+        // 📌 Kompakt buton görünümü
+        visualDensity: const VisualDensity(horizontal: -2, vertical: -2),
 
-      labelPadding: const EdgeInsets.symmetric(horizontal: 3, vertical: 0),
+        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
 
-      // 📌 Kompakt buton görünümü
-      visualDensity: const VisualDensity(horizontal: -2, vertical: -2),
+        // 📌 Buton içeriği
+        label: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // Filtre başlığı
+            Text(option.label, style: wordStatButtonText),
 
-      // 📌 Minimum dokunma alanını küçült
-      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-
-      // 📌 Buton içeriği
-      label: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // Filtre başlığı
-          Text(option.label, style: wordStatButtonText),
-
-          // Kelime sayısı
-          Text('$count', style: wordCountButtonText),
-        ],
+            // Kelime sayısı
+            Text('$count', style: wordCountButtonText),
+          ],
+        ),
       ),
     );
   }
