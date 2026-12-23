@@ -16,6 +16,7 @@ import 'package:material_ui/material_ui.dart';
 // 📌 Yardımcı yüklemeler
 import '../constants/color_constants.dart';
 import '../constants/text_constants.dart';
+import '../constants/button_constants.dart';
 
 class LetterExpansionCard extends StatelessWidget {
   final String letter;
@@ -53,7 +54,7 @@ class LetterExpansionCard extends StatelessWidget {
       // ==================================================
       decoration: BoxDecoration(
         color: drawerColor,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(commonBorderRadius),
 
         // 📌 Çerçeve
         border: Border.all(color: drawerColor, width: 2.0),
@@ -77,7 +78,7 @@ class LetterExpansionCard extends StatelessWidget {
 
           InkWell(
             onTap: onTap,
-            borderRadius: BorderRadius.circular(13),
+            borderRadius: BorderRadius.circular(commonBorderRadius),
 
             child: Padding(
               padding: const EdgeInsets.all(16),

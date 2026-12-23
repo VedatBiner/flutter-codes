@@ -40,3 +40,6 @@ final ButtonStyle elevateDeleteButtonStyle = ElevatedButton.styleFrom(
   backgroundColor: deleteButtonColor,
   foregroundColor: buttonIconColor,
 );
+
+/// 📌 Ortak köşe yuvarlaklığı
+const double commonBorderRadius = 12.0;

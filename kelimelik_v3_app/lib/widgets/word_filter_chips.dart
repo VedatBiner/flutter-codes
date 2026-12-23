@@ -18,6 +18,7 @@ import 'package:material_ui/material_ui.dart';
 // 📌 Yardımcı yüklemeler
 import '../constants/color_constants.dart';
 import '../constants/text_constants.dart';
+import '../constants/button_constants.dart';
 import '../models/word_filter_options.dart';
 
 class WordFilterChips extends StatelessWidget {
@@ -58,7 +59,7 @@ class WordFilterChips extends StatelessWidget {
         secondaryLabelStyle: TextStyle(fontFamily: 'Oswald', color: menuColor),
 
         // 📌 Buton köşe yuvarlaklığı
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(commonBorderRadius)),
 
         // Varsayılan tik işaretini kaldır
         showCheckmark: false,
@@ -68,7 +69,12 @@ class WordFilterChips extends StatelessWidget {
       ),
 
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+        padding: const EdgeInsets.fromLTRB(
+          8,  // Sol
+          10, // Üst
+          8,  // Sağ
+          4,  // Alt
+        ),
 
         // 📌 Dar ekranlarda yatay kaydırma
         child: SingleChildScrollView(
@@ -77,7 +83,7 @@ class WordFilterChips extends StatelessWidget {
           child: Row(
             children: WordFilterOption.values.map((option) {
               return Padding(
-                padding: const EdgeInsets.only(right: 6),
+                padding: const EdgeInsets.only(right: 8),
                 child: _filterChip(option),
               );
             }).toList(),
@@ -100,7 +106,9 @@ class WordFilterChips extends StatelessWidget {
       onSelected: (_) => onSelected(option),
 
       // 📌 Oval buton tasarımı
-      shape: const StadiumBorder(),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(commonBorderRadius),
+      ),
 
       // 📌 Buton renkleri
       backgroundColor: drawerColor,
@@ -110,16 +118,16 @@ class WordFilterChips extends StatelessWidget {
       // 📌 DİNAMİK GÖLGE AYARLARI
       // ======================================================
 
-      // Gölge yüksekliği
-      elevation: selected ? 8.0 : 5.0,
+      // 📌 Tüm butonlarda eşit gölge yüksekliği
+      elevation: 6.0,
 
-      // Seçili olmayan buton: orta koyulukta gölge
+// 📌 Accordion ile aynı gölge tonu
       shadowColor: Colors.black.withValues(alpha: 0.50),
 
-      // Seçili buton: güçlü koyu gölge
-      selectedShadowColor: Colors.black.withValues(alpha: 0.80),
+// 📌 Seçili butonun gölge tonu
+      selectedShadowColor: Colors.black.withValues(alpha: 0.50),
 
-      // Material yüzey renk değişimini engelle
+// 📌 Yüzey renk değişimini engelle
       surfaceTintColor: Colors.transparent,
 
       // 📌 Çerçeve ve tik işareti
@@ -127,9 +135,9 @@ class WordFilterChips extends StatelessWidget {
       showCheckmark: false,
 
       // 📌 Buton iç boşlukları
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
 
-      labelPadding: const EdgeInsets.symmetric(horizontal: 4, vertical: 0),
+      labelPadding: const EdgeInsets.symmetric(horizontal: 3, vertical: 0),
 
       // 📌 Kompakt buton görünümü
       visualDensity: const VisualDensity(horizontal: -2, vertical: -2),
