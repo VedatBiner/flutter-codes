@@ -58,9 +58,7 @@ class WordFilterChips extends StatelessWidget {
         secondaryLabelStyle: TextStyle(fontFamily: 'Oswald', color: menuColor),
 
         // 📌 Buton köşe yuvarlaklığı
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12.0),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.0)),
 
         // Varsayılan tik işaretini kaldır
         showCheckmark: false,
@@ -70,7 +68,7 @@ class WordFilterChips extends StatelessWidget {
       ),
 
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
 
         // 📌 Dar ekranlarda yatay kaydırma
         child: SingleChildScrollView(
@@ -79,8 +77,7 @@ class WordFilterChips extends StatelessWidget {
           child: Row(
             children: WordFilterOption.values.map((option) {
               return Padding(
-                padding: const EdgeInsets.only(right: 8),
-
+                padding: const EdgeInsets.only(right: 6),
                 child: _filterChip(option),
               );
             }).toList(),
@@ -135,12 +132,9 @@ class WordFilterChips extends StatelessWidget {
       labelPadding: const EdgeInsets.symmetric(horizontal: 4, vertical: 0),
 
       // 📌 Kompakt buton görünümü
-      visualDensity: const VisualDensity(
-        horizontal: -2,
-        vertical: -2,
-      ),
+      visualDensity: const VisualDensity(horizontal: -2, vertical: -2),
 
-// 📌 Minimum dokunma alanını küçült
+      // 📌 Minimum dokunma alanını küçült
       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
 
       // 📌 Buton içeriği

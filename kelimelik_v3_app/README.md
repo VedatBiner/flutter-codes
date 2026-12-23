@@ -72,5 +72,5 @@ Kelimelik Uygulaması arayüz değişikliği
 68. `word_filter_chips.dart` ve `text_constants.dart` dosyaları güncellendi. - 18.12.2026
 69. `distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.4-all.zip` güncellemesi yapıldı. - 18.12.2026
 70. `custom_drawer.dart` dosyası güncellendi. - 18.12.2026
-71. 
+71. `word_filter_chips.dart` ve `notiifcation_service.dart` dosyası güncellendi. - 23.12.2026
 

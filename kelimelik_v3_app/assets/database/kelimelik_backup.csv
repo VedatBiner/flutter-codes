@@ -398,6 +398,7 @@ Asap,Sinir,15.12.2025
 Asar,Yüzyıllar,15.12.2025
 Asel,Oligopol / sunumun bir kaç satıcı tarafından yapıldığı piyasa türü,15.12.2025
 Asena,Dişi kurt / Göktürk boyu,01.01.2026
+Asetik,Sirkeyle ilgili,21.12.2026
 Aseton,Eter kokusunda,15.12.2025
 Ası,Afiş / Asma işi,15.12.2025
 Asık,Asılı / Somurtkan,15.12.2025
@@ -1141,11 +1142,12 @@ Cüzi,Çok az,15.12.2025
 Çalak,Eline ayağına çabuk,15.12.2025
 Çalar,Ayırtı,15.12.2025
 Çalım,Kılıcın keskin yeri / Menzil / Erim,27.12.2025
-Çalışan,Alışma işini yapan kimse / Eleman,27.11.2026
+Çalışan,Çalışma işini yapan kimse / Eleman,27.11.2026
 Çalkar,Tohumluk tahılı ayırmaya yarayan kalburlu araç / Çalkak / Çalkağı,06.03.2026
 Çalkı,Tırpan / Çalgıç,15.12.2025
 Çaltı,Diken / çalı,15.12.2025
 Çam,Ağaç,15.12.2025
+Çamaş,Ordu ilçesi,23.12.2026
 Çamat,Avlanılmış balıkları taşıma askısı,15.12.2025
 Çameli,Denizli ilçesi,08.10.2026
 Çamuka,Gümüş balığına benzer bir balık,13.10.2026
@@ -1193,6 +1195,7 @@ Cüzi,Çok az,15.12.2025
 Çek,bir Slav ırkı,15.12.2025
 Çekek,Küçük teknelerin karaya çekildiği yer,15.12.2025
 Çekel,Küçük çapa,12.04.2026
+Çeker,Bir tartma aletinin kaldırabildiği ağırlık miktarı,23.12.2026
 Çeki,Tartı / Odun ölçü birimi,15.12.2025
 Çekici,Alımlı,15.12.2025
 Çekiç,Çivi çakma / Madem dövme aracı,15.12.2025
@@ -1474,9 +1477,11 @@ Dinç,Canlı / Zinde,31.01.2026
 Dindaş,Aynı dinden olan kimse,15.12.2025
 Dine,Konaklama yeri,25.02.2026
 Dinek,Dinlenmek için durulan yer,15.12.2025
+Dinen,Din bakımından,21.12.2026
 Dingo,Dingonın ahırından gelir,15.12.2025
 Dini,Dinle ilgili / Dinsel,15.12.2025
 Diniş,Dinme işi,15.12.2025
+Dink,Şayak veya aba dövmek için kullanılan araç,19.12.2026
 Dip,Taban / alt bölüm,15.12.2025
 Direk,Sütun,15.12.2025
 Direkt,Aracısız,15.12.2025
@@ -1606,7 +1611,7 @@ Edalı,Nazlı / İşveli,15.12.2025
 Edat,İlgeç / diğer kelimeler arasında bağ kuran kendi başına anlamı olmayan kelime türü,15.12.2025
 Ede,Ağabey,15.12.2025
 Eder,Fiyat / Paha / Değer,15.12.2025
-Edi,Iş yapma,15.12.2025
+Edi,İş yapma,15.12.2025
 Edik,Kısa çizme,15.12.2025
 Edilmek,Etme işine konu olmak,15.12.2025
 Edim,Amel / Fiil / İnsan davranışı,26.12.2025
@@ -2062,6 +2067,7 @@ Gene,Yine,15.12.2025
 Genel,Bütünü bakımından ele alınan,15.12.2025
 Genetik,Kalıtım bilimi,15.12.2025
 Genom,Gametlerde bulunan kromozomlar,15.12.2025
+Gerdek,Gelin ve damadın düğün gecesi ilk kez birlikte olması,20.12.2026
 Geren,Verimsiz / Tuzlu toprak,15.12.2025
 Geri,Arka / Bir şeyin sona kalan bölümü,15.12.2025
 Gerici,Germe işi yapan / İlerici karşıtı / Mürteci,15.12.2025
@@ -2243,6 +2249,7 @@ Has,Özgü,15.12.2025
 Hasa,Patiska,15.12.2025
 Hasar,Kırılma / Dökülme,15.12.2025
 Hasat,Ürün kaldırma / Ekin biçme,15.12.2025
+Haseki,Padişah gözdesi,17.12.2026
 Hasıla,Bir işten elde edilen sonuç,30.04.2026
 Hasır,Sazdan örülen örtü,15.12.2025
 Haşa,Bir durum veya davranışın kesinlikle kabul edilmediğini anlatan söz,15.12.2025
@@ -2268,6 +2275,7 @@ Havi,İçinde bulunduran / Kapsayan,15.12.2025
 Havit,İçine pul konulması için hazırlanmış bir tür kılıf,03.12.2026
 Havlı,Havı olan,15.12.2025
 Havran,Balıkesir ilçesi,15.12.2025
+Havut,Deve semeri,21.12.2026
 Havza,Samsun ilçesi,26.06.2026
 Hay,İyi dilek / Şaşma / Sevinme sözü,15.12.2025
 Haya,Utanma duygusu / Utanç,15.12.2025
@@ -3633,6 +3641,7 @@ Mamul,Yapılmış ya da işlenmiş yiyecek veya eşya,24.01.2026
 Mamulat,Yapılmış şeyler,24.01.2026
 Mamut,Filgillerden kıllı bir hayvan,15.12.2025
 Mana,Anlam,15.12.2025
+Manalı,Anlamlı,19.12.2026
 Manas,Zararlı böcek türü,15.12.2025
 Manat,Azerbaycan parası,15.12.2025
 Mançu,Mançurya halkından olan,15.12.2025
@@ -3819,6 +3828,7 @@ Mim,Biten yazının altına konan işaret,15.12.2025
 Mimar,Yapıları planlayan kimse,15.12.2025
 Mimik,Yüz el kol hareketi ile düşünce anlatma,15.12.2025
 Mimli,Kuşku duyulan,15.12.2025
+Minareli,Minaresi olan,22.12.2026
 Mine,Saat kadranı,15.12.2025
 Minik,Küçük ve sevimli,15.12.2025
 Mink,Vizon,15.12.2025
@@ -4382,6 +4392,7 @@ Pişik,Apış arasında ter idrar ile oluşan kızartı,28.08.2026
 Pişim,Pişirme işi,15.12.2025
 Pişkin,Yüzsüz,15.12.2025
 Piyano,Klavyeli bir çalgı,15.12.2025
+Piyasacı,Piyasa yapan kimse,23.12.2026
 Piyaz,Kurufasuleyli salata türü,15.12.2025
 Piyon,Bir çıkar sağlamak için yararlanılan kimse,15.12.2025
 Plaj,Kumsal,30.12.2025
@@ -5217,6 +5228,7 @@ Takı,Kadınların süs eşyası,15.12.2025
 Takık,Takıntılı / kafaya takmış,15.12.2025
 Takılı,Takılmış olan,15.12.2025
 Takırtı,Bir şeyin çıkardığı kuru ve tok ses,15.12.2025
+Takiye,Sakınma / Çekinme,23.12.2026
 Takla,Bir tür dönme hareketi,29.12.2025
 Takma,Takma işi,15.12.2025
 Takmak,Ad,15.12.2025
@@ -5376,6 +5388,7 @@ Tenasül,Üreme,27.09.2026
 Tencere,İçinde yemek pişirilen kapaklı metal kap,15.12.2025
 Tenha,Issız,15.12.2025
 Tenis,Bir spor türü,15.12.2025
+Tenkil,Uzaklaştırma,22.12.2026
 Tenor,En tiz erkek sesi,15.12.2025
 Tensel,Cinsel,15.12.2025
 Tenya,Şerit,15.12.2025
@@ -5541,6 +5554,7 @@ Tuş,Vurulan düğme,15.12.2025
 Tuşba,van ilçedi,15.12.2025
 Tut,Adıyaman ilçesi,15.12.2025
 Tutak,Tutulacak yer / Kabza,15.12.2025
+Tutkal,Bir tür yapıştırıcı,21.12.2026
 Tutku,Aşırı düşkünlük,15.12.2025
 Tutu,İpotek,15.12.2025
 Tutum,Tutulacak yol,15.12.2025
@@ -5618,7 +5632,9 @@ Ulus,Millet / Bartın ilçesi,15.12.2025
 Ulvi,Yüce / Eşsiz,15.12.2025
 Umacı,Öcü,15.12.2025
 Umar,Çare,15.12.2025
+Umde,İlke,21.12.2026
 Umma,Ummak işi,15.12.2025
+Ummak,Sanmak / tahmin etmek,22.12.2026
 Umre,Hac mevsimi dışında Kabe ziyareti,15.12.2025
 Umu,İstek / Arzu,15.12.2025
 Umur,Aldırış etme / Önem verme,15.12.2025
