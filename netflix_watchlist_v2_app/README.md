@@ -147,7 +147,8 @@ Netflix 'de izlediğimiz filmler ve dizileri listeleyen sıralayan bir uygulama
 138. `share_helper.dart` dosyası güncellendi. - 18.12.2026
 139. `download_helper.dart` dosyası silindi. - 18.12.2026
 140. `distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.4-bin.zip` güncellemesi yapıldı. - 18.12.2026
-141. 
+141. `android/gradle.properties` dosyası güncellendi. - 25.12.2026
+142. 
 
 
 
